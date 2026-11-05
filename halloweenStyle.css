@@ -1,5 +1,9 @@
-body{
-    background-color: plum;
-}
-
+body{ background-color: plum;}
 .card { width: 420px; aspect-ratio: 105/148; background:#2b1b4d; position:relative; overflow:hidden; margin:auto; }
+
+h1{color: #f58220;text-transform: uppercase; font-family:serif;text-align: center;}
+.text{color: #d8ccf5;text-align: center;}
+.ghost1 { position:absolute; top:10px; right:10px; font-size:70px; }
+.bat    { position:absolute; top:10px; left:30px; }
+@keyframes float { 50% { transform: translateY(-8px); } }
+.ghost1 { animation: float 3s infinite ease-in-out; }
