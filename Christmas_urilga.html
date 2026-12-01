@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas Party урилга</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: "Nunito", Arial, sans-serif;
+    color: #fbf3e4;
+    background:
+      radial-gradient(ellipse at 50% 0%, #1f5a52 0%, transparent 60%),
+      linear-gradient(180deg, #0a2a2e 0%, #0d1f3a 60%, #10162e 100%);
+  }
+
+  /* ---------- Цас ---------- */
+  #snow { position: fixed; inset: 0; pointer-events: none; z-index: 5; }
+  .flake {
+    position: absolute;
+    top: -10px;
+    color: #fff;
+    opacity: .85;
+    animation: fall linear infinite;
+  }
+  @keyframes fall {
+    to { transform: translateY(105vh) translateX(40px); }
+  }
+
+  /* ---------- Хуудас ---------- */
+  .page {
+    position: relative;
+    z-index: 2;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 36px 20px 60px;
+    text-align: center;
+  }
+
+  .pre { letter-spacing: 4px; font-size: 14px; color: #e8c872; }
+
+  h1 {
+    font-family: "Great Vibes", cursive;
+    font-weight: normal;
+    font-size: clamp(60px, 18vw, 92px);
+    line-height: 1.05;
+    margin: 6px 0 0;
+    color: #f3d98b;
+    text-shadow: 0 0 24px rgba(243, 217, 139, .45), 0 3px 0 #7a5a12;
+  }
+  .party { font-size: 22px; letter-spacing: 8px; color: #fbf3e4; margin-bottom: 8px; }
+
+  /* ---------- Гацуур ---------- */
+  .tree { width: 190px; margin: 6px auto 4px; display: block; }
+  .light { animation: blink 1.6s infinite alternate; }
+  .light:nth-child(2n) { animation-delay: .4s; }
+  .light:nth-child(3n) { animation-delay: .9s; }
+  .star-top { animation: glow 2.4s infinite alternate; transform-origin: 100px 22px; }
+  @keyframes blink { from { opacity: .35; } to { opacity: 1; } }
+  @keyframes glow  { from { filter: drop-shadow(0 0 4px #ffe28a); } to { filter: drop-shadow(0 0 14px #ffe28a); } }
+
+  .tagline { font-style: italic; color: #cfe6dc; margin-bottom: 22px; }
+
+  /* ---------- Тооллого ---------- */
+  .count { display: flex; justify-content: center; gap: 10px; margin-bottom: 24px; }
+  .count div {
+    width: 72px;
+    padding: 10px 0;
+    border: 1px solid rgba(243, 217, 139, .5);
+    border-radius: 12px;
+    background: rgba(8, 30, 34, .6);
+  }
+  .count b { display: block; font-size: 28px; color: #f3d98b; }
+  .count small { font-size: 12px; color: #b9d3c9; }
+
+  /* ---------- Мэдээлэл ---------- */
+  .ticket {
+    border: 2px solid #c9a24a;
+    border-radius: 18px;
+    background: rgba(8, 30, 34, .72);
+    backdrop-filter: blur(4px);
+    overflow: hidden;
+    margin-bottom: 22px;
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 20px;
+    text-align: left;
+  }
+  .row + .row { border-top: 1px dashed rgba(201, 162, 74, .5); }
+  .row .ico { font-size: 26px; }
+  .row small { display: block; font-size: 13px; color: #9fc3b6; }
+  .row b { font-size: 19px; }
+
+  .note {
+    margin-bottom: 24px;
+    padding: 14px;
+    border-radius: 14px;
+    background: rgba(170, 36, 48, .35);
+    border: 1px solid rgba(255, 140, 140, .4);
+    color: #ffe3dc;
+  }
+
+  .btn {
+    padding: 15px 42px;
+    font: bold 19px "Nunito", Arial, sans-serif;
+    color: #3b0b10;
+    background: linear-gradient(180deg, #ffe28a, #e1b449);
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #8a6616, 0 0 24px rgba(243, 217, 139, .35);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #8a6616; }
+  .btn:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+
+  .reply { margin-top: 18px; min-height: 26px; font-weight: bold; color: #f3d98b; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+  <div id="snow"></div>
+
+  <main class="page">
+    <p class="pre">ТАНЫГ УРЬЖ БАЙНА</p>
+    <h1>Merry Christmas</h1>
+    <p class="party">PARTY</p>
+
+    <svg class="tree" viewBox="0 0 200 250" aria-hidden="true">
+      <polygon class="star-top" points="100,4 106,20 123,20 109,30 114,46 100,36 86,46 91,30 77,20 94,20" fill="#ffe28a"/>
+      <polygon points="100,28 148,98 52,98" fill="#1d7a4d"/>
+      <polygon points="100,62 160,142 40,142" fill="#17653f"/>
+      <polygon points="100,100 172,190 28,190" fill="#125232"/>
+      <rect x="90" y="190" width="20" height="30" fill="#6b4423"/>
+      <g>
+        <circle class="light" cx="88"  cy="70"  r="4.5" fill="#ff5a5a"/>
+        <circle class="light" cx="112" cy="84"  r="4.5" fill="#ffe28a"/>
+        <circle class="light" cx="76"  cy="112" r="4.5" fill="#7ad7ff"/>
+        <circle class="light" cx="104" cy="118" r="4.5" fill="#ff5a5a"/>
+        <circle class="light" cx="132" cy="126" r="4.5" fill="#ffe28a"/>
+        <circle class="light" cx="62"  cy="156" r="4.5" fill="#ffe28a"/>
+        <circle class="light" cx="92"  cy="162" r="4.5" fill="#7ad7ff"/>
+        <circle class="light" cx="122" cy="168" r="4.5" fill="#ff5a5a"/>
+        <circle class="light" cx="148" cy="172" r="4.5" fill="#ffe28a"/>
+      </g>
+    </svg>
+
+    <p class="tagline">Зул сарын баярыг хамтдаа тэмдэглэе!</p>
+
+    <div class="count" id="count">
+      <div><b id="d">0</b><small>өдөр</small></div>
+      <div><b id="h">0</b><small>цаг</small></div>
+      <div><b id="m">0</b><small>минут</small></div>
+      <div><b id="s">0</b><small>секунд</small></div>
+    </div>
+
+    <div class="ticket">
+      <div class="row"><span class="ico">📅</span><div><small>Огноо</small><b>12-р сарын 25</b></div></div>
+      <div class="row"><span class="ico">🕕</span><div><small>Цаг</small><b>18:00</b></div></div>
+      <div class="row"><span class="ico">📍</span><div><small>Газар</small><b>SHANGRI-LA 4 давхар</b></div></div>
+    </div>
+
+    <div class="note">🎁 Нууц Санта: нэг бэлэг авчирч, нэг бэлэг авч явна!</div>
+
+    <button class="btn" id="rsvp">Оролцоно</button>
+    <p class="reply" id="reply"></p>
+  </main>
+
+  <script>
+    // Цас
+    var snow = document.getElementById("snow");
+    for (var i = 0; i < 45; i++) {
+      var f = document.createElement("div");
+      f.className = "flake";
+      f.textContent = "❄";
+      f.style.left = Math.random() * 100 + "%";
+      f.style.fontSize = (8 + Math.random() * 14) + "px";
+      f.style.animationDuration = (7 + Math.random() * 9) + "s";
+      f.style.animationDelay = (-Math.random() * 12) + "s";
+      snow.appendChild(f);
+    }
+
+    // Тооллого (2026-12-25 18:00 хүртэл)
+    var target = new Date(2026, 11, 25, 18, 0, 0);
+    function tick() {
+      var diff = Math.max(0, target - new Date());
+      document.getElementById("d").textContent = Math.floor(diff / 86400000);
+      document.getElementById("h").textContent = Math.floor(diff / 3600000) % 24;
+      document.getElementById("m").textContent = Math.floor(diff / 60000) % 60;
+      document.getElementById("s").textContent = Math.floor(diff / 1000) % 60;
+    }
+    tick();
+    setInterval(tick, 1000);
+
+    // Оролцоно товч
+    document.getElementById("rsvp").addEventListener("click", function () {
+      document.getElementById("reply").textContent = "🎄 Баярлалаа! Зул сарын мэнд хүргэе!";
+    });
+  </script>
+
+</body>
+</html>
