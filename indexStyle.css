@@ -1,4 +1,4 @@
-/* 1. Ungu, font */
+/* 1. Өнгө, фонт */
 :root {
   --plum: #2b1b3d;
   --lilac: #efe9f8;
@@ -19,44 +19,52 @@ body {
 
 a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 
-/* 2. deed tses */
-.navbar{
-    display:flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 16px 6vw;
-    background: var(--plum);
-    color: var(--white);
+/* 2. Дээд цэс */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 6vw;
+  background: var(--plum);
+  color: var(--white);
 }
 
-.logo{
-    font-weight: 700;
-    font-size: 1.2rem;
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+.logo img {
+  background: var(--white);
+  border-radius: 12px;
+  padding: 3px;
+  object-fit: contain;
 }
 
-.navbar a{
-    color: var(--white);
-    text-decoration: none;
-    margin-left: 24px;
+.navbar nav a {
+  color: var(--white);
+  text-decoration: none;
+  margin-left: 24px;
 }
+.navbar nav a:hover { color: var(--gold); }
 
-.nabar a:hover{
-    color: var(--gold);
+/* 3. Нүүр хэсэг */
+.hero {
+  background-color: var(--plum);
+  color: var(--white);
+  padding: 72px 6vw 96px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+  flex-wrap: wrap;
 }
-
-/* 3. Nuur tses */
-.hero{
-    background-color: var(--plum);
-    color: var(--white);
-    padding: 72px 6vw 96px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 48px;
-    flex-wrap: wrap;
-}
-.hero-text{max-width: 520px;}
-.hero h1{font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: 1.15; margin-bottom: 16px;}
+.hero-text { max-width: 520px; }
+.hero h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: 1.15; margin-bottom: 16px; }
 .hero p { color: #d9cdea; margin-bottom: 28px; }
 
 .btn {
@@ -88,8 +96,16 @@ a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
   border: 8px solid var(--gold);
 }
 .hero-card strong { font-size: 1.6rem; }
+.hero-card p { color: var(--muted); margin: 0; }
 
-/* 4. Урилгын жагсаалт  */
+.hero-logo {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  margin-bottom: 12px;
+}
+
+/* 4. Урилгын жагсаалт */
 .gallery { padding: 64px 6vw; max-width: 1200px; margin: 0 auto; }
 .gallery h2 { font-size: 1.8rem; margin-bottom: 8px; }
 .gallery > p { color: var(--muted); margin-bottom: 32px; }
@@ -125,17 +141,36 @@ a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 .card-body h3 { font-size: 1.1rem; }
 .card-body span { color: var(--muted); font-size: 0.9rem; }
 
-.sewleg { background: #7b4bb7; }
-.sewleg2 { background: #d1558a; }
-.hurim { background: #2a8f8a; }
-.hb { background: #e07a3f; }
-.bolzoo { background: #c0392b; }
-.hb2 { background: #3b5bb5; }
+/* 5. Картын өнгөнүүд */
+.sewleg    { background: #7b4bb7; }
+.sewleg2   { background: #d1558a; }
+.hurim     { background: #2a8f8a; }
+.hb        { background: #e07a3f; }
+.bolzoo    { background: #c0392b; }
+.hb2       { background: #3b5bb5; }
 .halloween { background: #1a1a1a; color: #ff8c1a; }
+.christmas { background: #1f5a52; color: #951b0d; }
+.newyear   { background: #0e1526; color: var(--gold); }
 
-/* ===== 6. Утсанд зориулсан засвар ===== */
+/* 6. Footer */
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px 6vw;
+  background: var(--plum);
+  color: #d9cdea;
+}
+footer img {
+  background: var(--white);
+  border-radius: 8px;
+  padding: 2px;
+}
+
+/* 7. Утсанд зориулсан засвар */
 @media (max-width: 600px) {
-  .navbar a { margin-left: 14px; }
+  .navbar nav a { margin-left: 14px; }
   .hero { padding: 48px 6vw 64px; }
   .hero-card { display: none; }
 }

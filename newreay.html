@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Шинэ жилийн урилга</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0e1526;
+    --red: #c8202f;
+    --green: #1f6b45;
+    --cream: #f3e6c8;
+    --gold: #f0c75e;
+  }
+
+  body {
+    min-height: 100vh;
+    font-family: "Nunito", Arial, sans-serif;
+    color: #fff;
+    background-color: var(--navy);
+    background-image:
+      linear-gradient(45deg, transparent 46%, rgba(255,255,255,.05) 46% 54%, transparent 54%),
+      linear-gradient(-45deg, transparent 46%, rgba(255,255,255,.05) 46% 54%, transparent 54%);
+    background-size: 42px 42px;
+  }
+
+  /* ================= ДУГТУЙ ================= */
+  #gate {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 34px;
+    background: linear-gradient(180deg, #0b1a3a, #0e1526);
+    transition: opacity .8s ease, visibility .8s;
+  }
+  #gate.gone { opacity: 0; visibility: hidden; }
+
+  .gate-title { letter-spacing: 6px; font-weight: 800; font-size: 14px; }
+
+  .env {
+    position: relative;
+    width: min(86vw, 420px);
+    height: min(56vw, 280px);
+    perspective: 900px;
+  }
+  .env-body {
+    position: absolute; inset: 0;
+    background: #f5efe0;
+    border-radius: 10px;
+    box-shadow: 0 20px 50px rgba(0,0,0,.5);
+    overflow: hidden;
+  }
+  .env-body::before {  /* доод талын гурвалжин */
+    content: "";
+    position: absolute; inset: 0;
+    background: linear-gradient(to top right, transparent 49.5%, #ebe3cf 50%) left / 50% 100% no-repeat,
+                linear-gradient(to top left,  transparent 49.5%, #ebe3cf 50%) right / 50% 100% no-repeat;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 45%, 0 100%);
+    opacity: .0;
+  }
+  .env-letter {
+    position: absolute;
+    left: 8%; right: 8%; bottom: 6%;
+    height: 70%;
+    background: #fff;
+    border-radius: 6px;
+    transition: transform .8s ease .3s;
+  }
+  .env-front {
+    position: absolute; inset: 0;
+    background: #f5efe0;
+    clip-path: polygon(0 40%, 50% 75%, 100% 40%, 100% 100%, 0 100%);
+    border-radius: 10px;
+  }
+  .env-flap {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 56%;
+    background: #ece4cf;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top;
+    transition: transform .7s ease;
+    border-radius: 10px 10px 0 0;
+  }
+  .seal {
+    position: absolute;
+    left: 50%; top: 52%;
+    width: 72px; height: 72px;
+    margin: -36px 0 0 -36px;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 28px;
+    color: #e6edff;
+    background: radial-gradient(circle at 35% 30%, #86a0d6, #3f5ea3 70%);
+    box-shadow: 0 4px 14px rgba(0,0,0,.4), inset 0 -4px 8px rgba(0,0,0,.2);
+    animation: pulse 1.8s infinite;
+    z-index: 3;
+    transition: opacity .3s;
+  }
+  .seal:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+  @keyframes pulse { 50% { transform: scale(1.08); } }
+
+  .open .env-flap { transform: rotateX(180deg); }
+  .open .env-letter { transform: translateY(-40%); }
+  .open .seal { opacity: 0; pointer-events: none; }
+
+  .gate-btn {
+    padding: 14px 30px;
+    font: 700 17px "Nunito", Arial, sans-serif;
+    color: #fff;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,.45);
+    border-radius: 40px;
+    cursor: pointer;
+  }
+  .gate-btn:hover { background: rgba(255,255,255,.1); }
+
+  /* ================= ҮНДСЭН ХУУДАС ================= */
+  .wrap { max-width: 520px; margin: 0 auto; padding: 0 16px 60px; }
+
+  .cover {
+    margin: 0 -16px;
+    padding: 70px 24px 42px;
+    text-align: center;
+    background: radial-gradient(ellipse at 50% 20%, #1d3a7a 0%, transparent 65%);
+  }
+  .cover .tree { font-size: 78px; filter: drop-shadow(0 0 22px rgba(120,170,255,.7)); }
+  .cover h1 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(40px, 11vw, 56px);
+    line-height: 1.1;
+    margin: 10px 0 8px;
+  }
+  .cover p { font-family: "Playfair Display", Georgia, serif; font-style: italic; color: #8fa9de; font-size: 20px; }
+
+  .month {
+    text-align: center;
+    margin: 26px 0 16px;
+    letter-spacing: 4px;
+    font-weight: 800;
+    font-size: 15px;
+    color: var(--gold);
+  }
+
+  /* ---------- Хуанлийн тор ---------- */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-auto-flow: dense;
+    gap: 8px;
+  }
+  .day {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: 10px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 6px;
+    font-size: 24px;
+    overflow: hidden;
+  }
+  .day.wide { grid-column: span 2; aspect-ratio: 2.1; }
+  .day .n {
+    position: absolute; top: 6px; left: 6px;
+    min-width: 22px; padding: 1px 6px;
+    border-radius: 6px;
+    font: 800 13px "Nunito", Arial, sans-serif;
+    text-align: center;
+  }
+
+  .c-red   { background: repeating-linear-gradient(135deg, #c8202f 0 9px, #b81c2b 9px 18px); }
+  .c-green { background: repeating-linear-gradient(45deg,  #1f6b45 0 9px, #1a5c3a 9px 18px); }
+  .c-cream { background: repeating-linear-gradient(135deg, #f3e6c8 0 9px, #ecdcb6 9px 18px); }
+  .c-red .n, .c-green .n { background: #fff; color: #333; }
+  .c-cream .n { background: var(--red); color: #fff; }
+
+  .day.past { filter: saturate(.35) brightness(.7); }
+  .day.today {
+    box-shadow: 0 0 0 3px var(--gold), 0 0 24px rgba(240,199,94,.7);
+    animation: glow 2s infinite alternate;
+  }
+  @keyframes glow { to { box-shadow: 0 0 0 3px var(--gold), 0 0 38px rgba(240,199,94,.95); } }
+
+  /* ---------- 31-ний том бэлэг ---------- */
+  .big {
+    grid-column: 4 / 6;
+    grid-row: 6 / 8;
+    aspect-ratio: auto;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding-bottom: 10px;
+    text-align: center;
+    background:
+      linear-gradient(90deg, transparent 43%, var(--gold) 43% 57%, transparent 57%),
+      linear-gradient(0deg,  transparent 43%, var(--gold) 43% 57%, transparent 57%),
+      repeating-linear-gradient(135deg, #c8202f 0 9px, #b81c2b 9px 18px);
+    border: 2px solid var(--gold);
+    box-shadow: 0 0 22px rgba(240,199,94,.55);
+  }
+  .big .bow { position: absolute; top: -4px; left: 50%; transform: translateX(-50%); font-size: 40px; }
+  .big b { font-family: "Playfair Display", Georgia, serif; font-size: 44px; line-height: 1; text-shadow: 0 2px 6px rgba(0,0,0,.6); }
+  .big small { font-size: 12px; font-weight: 800; text-shadow: 0 1px 4px rgba(0,0,0,.7); }
+
+  /* ---------- Тооллого ---------- */
+  .until { text-align: center; margin: 34px 0 14px; letter-spacing: 4px; font-size: 13px; font-weight: 800; color: #b3c3e6; }
+  .count { display: flex; justify-content: center; gap: 10px; }
+  .count div {
+    width: 78px;
+    padding: 12px 0 8px;
+    text-align: center;
+    border-radius: 10px;
+    background: linear-gradient(180deg, #c8202f, #9d1625);
+    border-top: 12px solid var(--gold);
+    box-shadow: 0 6px 16px rgba(0,0,0,.4);
+  }
+  .count b { display: block; font-family: "Playfair Display", Georgia, serif; font-size: 32px; }
+  .count small { font-size: 12px; color: #ffd6d6; }
+
+  /* ---------- Мэдээлэл ---------- */
+  .info { display: grid; gap: 10px; margin: 30px 0 22px; }
+  .row {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 18px;
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: 12px;
+  }
+  .row .ico { font-size: 26px; }
+  .row small { display: block; font-size: 12px; color: #9db1da; }
+  .row b { font-size: 19px; }
+
+  .rsvp-box { text-align: center; }
+  .btn {
+    padding: 16px 44px;
+    font: 800 19px "Nunito", Arial, sans-serif;
+    color: #fff;
+    background: linear-gradient(180deg, #e0303f, #b01826);
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #6c0e18, 0 0 26px rgba(224,48,63,.4);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #6c0e18; }
+  .btn:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+  .reply { margin-top: 16px; min-height: 24px; font-weight: 800; color: var(--gold); }
+
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+  <!-- ===== Дугтуй ===== -->
+  <div id="gate">
+    <p class="gate-title">ТАНД УРИЛГА ИРЛЭЭ</p>
+    <div class="env" id="env">
+      <div class="env-body"></div>
+      <div class="env-letter"></div>
+      <div class="env-front"></div>
+      <div class="env-flap"></div>
+      <button class="seal" id="seal" aria-label="Урилга нээх">✦</button>
+    </div>
+    <button class="gate-btn" id="openBtn">Лац дээр дарж нээнэ үү</button>
+  </div>
+
+  <!-- ===== Урилга ===== -->
+  <main class="wrap">
+    <section class="cover">
+      <div class="tree">🎄</div>
+      <h1>Найзуудын шинэ жил</h1>
+      <p>Road to 2027</p>
+    </section>
+
+    <div class="month">❄ 12-Р САР · 2026 ❄</div>
+    <div class="grid" id="grid"></div>
+
+    <div class="until">БОЛОХ ХҮРТЭЛ</div>
+    <div class="count">
+      <div><b id="d">0</b><small>өдөр</small></div>
+      <div><b id="h">0</b><small>цаг</small></div>
+      <div><b id="m">0</b><small>минут</small></div>
+      <div><b id="s">0</b><small>секунд</small></div>
+    </div>
+
+    <div class="info">
+      <div class="row"><span class="ico">📅</span><div><small>Огноо</small><b>12-р сарын 31</b></div></div>
+      <div class="row"><span class="ico">🕕</span><div><small>Цаг</small><b>18:00</b></div></div>
+      <div class="row"><span class="ico">📍</span><div><small>Газар</small><b>SHANGRI-LA 4 давхар</b></div></div>
+    </div>
+
+    <div class="rsvp-box">
+      <button class="btn" id="rsvp">Оролцоно</button>
+      <p class="reply" id="reply"></p>
+    </div>
+  </main>
+
+  <script>
+    // ---------- Дугтуй нээх ----------
+    var gate = document.getElementById("gate");
+    var env  = document.getElementById("env");
+    function openGate() {
+      env.classList.add("open");
+      setTimeout(function () { gate.classList.add("gone"); }, 1300);
+    }
+    document.getElementById("seal").addEventListener("click", openGate);
+    document.getElementById("openBtn").addEventListener("click", openGate);
+
+    // ---------- Хуанлийн тор ----------
+    var colors = ["c-red", "c-cream", "c-red", "c-green", "c-cream", "c-green"];
+    var icons = { 2:"🎄", 3:"🎄", 4:"🔴", 5:"🔔", 6:"🎅", 9:"❄️", 11:"⭐", 14:"🧤", 15:"✨", 16:"🎁", 19:"🎄", 20:"🍭", 10:"🧦" };
+    var now = new Date();
+    var isDec2026 = now.getFullYear() === 2026 && now.getMonth() === 11;
+    var today = isDec2026 ? now.getDate() : 0;
+    var grid = document.getElementById("grid");
+
+    for (var i = 1; i <= 31; i++) {
+      var el = document.createElement("div");
+      if (i === 31) {
+        el.className = "day big";
+        el.innerHTML = '<span class="bow">🎀</span><b>31</b><small>Шинэ жил · 18:00</small>';
+      } else {
+        el.className = "day " + colors[i % colors.length] + (i === 15 ? " wide" : "");
+        el.innerHTML = '<span class="n">' + i + '</span>' + (icons[i] || "");
+        if (i === today) el.className += " today";
+        else if (i < today) el.className += " past";
+      }
+      grid.appendChild(el);
+    }
+
+    // ---------- Тооллого (2026-12-31 18:00) ----------
+    var target = new Date(2026, 11, 31, 18, 0, 0);
+    function tick() {
+      var diff = Math.max(0, target - new Date());
+      document.getElementById("d").textContent = Math.floor(diff / 86400000);
+      document.getElementById("h").textContent = Math.floor(diff / 3600000) % 24;
+      document.getElementById("m").textContent = Math.floor(diff / 60000) % 60;
+      document.getElementById("s").textContent = Math.floor(diff / 1000) % 60;
+    }
+    tick();
+    setInterval(tick, 1000);
+
+    // ---------- Оролцоно ----------
+    document.getElementById("rsvp").addEventListener("click", function () {
+      document.getElementById("reply").textContent = "🥂 Баярлалаа! Шинэ жилээр уулзъя!";
+    });
+  </script>
+
+</body>
+</html>
