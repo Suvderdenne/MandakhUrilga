@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halloween Party урилга</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Creepster&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: "Nunito", Arial, sans-serif;
+    color: #f3e9ff;
+    background: linear-gradient(180deg, #0b0620 0%, #1d0f3f 55%, #3a1458 100%);
+  }
+
+  /* ---------- Од ---------- */
+  #stars { position: fixed; inset: 0; pointer-events: none; }
+  .star {
+    position: absolute;
+    width: 3px; height: 3px;
+    background: #fff;
+    border-radius: 50%;
+    animation: twinkle 3s infinite ease-in-out;
+  }
+  @keyframes twinkle { 0%,100% { opacity: .2; } 50% { opacity: 1; } }
+
+  /* ---------- Сар ---------- */
+  .moon {
+    position: fixed;
+    top: 40px; right: 8%;
+    width: 130px; height: 130px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fffbe6, #f7dc8a 70%, #e3bd5a);
+    box-shadow: 0 0 70px 20px rgba(247, 220, 138, .35);
+  }
+
+  /* ---------- Сарьсан багваахай ---------- */
+  .bat {
+    position: fixed;
+    font-size: 30px;
+    left: -60px;
+    animation: fly linear infinite;
+    pointer-events: none;
+  }
+  .bat:nth-of-type(1) { top: 12%; animation-duration: 14s; }
+  .bat:nth-of-type(2) { top: 26%; animation-duration: 19s; animation-delay: 4s; font-size: 22px; }
+  .bat:nth-of-type(3) { top: 8%;  animation-duration: 23s; animation-delay: 9s; font-size: 26px; }
+  @keyframes fly {
+    0%   { transform: translateX(0) translateY(0); }
+    50%  { transform: translateX(55vw) translateY(40px); }
+    100% { transform: translateX(115vw) translateY(-20px); }
+  }
+
+  /* ---------- Байшин ---------- */
+  .house {
+    position: fixed;
+    bottom: 0; left: 0;
+    width: 100%; height: 190px;
+    pointer-events: none;
+  }
+  .window { animation: candle 2.5s infinite alternate; }
+  @keyframes candle { 0% { opacity: .6; } 100% { opacity: 1; } }
+
+  /* ---------- Хуудас ---------- */
+  .page {
+    position: relative;
+    z-index: 2;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 50px 20px 220px;
+    text-align: center;
+  }
+
+  .ghost {
+    font-size: 70px;
+    animation: float 3.2s ease-in-out infinite;
+    filter: drop-shadow(0 0 18px rgba(255,255,255,.6));
+  }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+
+  .pre {
+    margin-top: 6px;
+    letter-spacing: 3px;
+    color: #c9a8ff;
+  }
+
+  h1 {
+    font-family: "Creepster", Impact, cursive;
+    font-weight: normal;
+    font-size: clamp(54px, 15vw, 84px);
+    line-height: 1;
+    margin: 6px 0 4px;
+    color: #ff7518;
+    text-shadow: 0 0 10px #ff7518, 0 0 30px #ff4500, 0 4px 0 #6b2200;
+    animation: flicker 4s infinite;
+  }
+  @keyframes flicker {
+    0%, 18%, 22%, 62%, 66%, 100% { opacity: 1; }
+    20%, 64% { opacity: .55; }
+  }
+
+  .tagline { font-style: italic; color: #d8c4ff; margin-bottom: 28px; }
+
+  .info { display: grid; gap: 12px; margin-bottom: 26px; }
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 18px;
+    text-align: left;
+    background: rgba(20, 8, 45, .75);
+    border: 1px solid rgba(255, 117, 24, .5);
+    border-radius: 14px;
+    backdrop-filter: blur(4px);
+  }
+  .row .ico { font-size: 28px; }
+  .row small { display: block; color: #b79be6; font-size: 13px; }
+  .row b { font-size: 20px; }
+
+  .dress {
+    margin-bottom: 26px;
+    padding: 14px;
+    border: 2px dashed #ff7518;
+    border-radius: 14px;
+    color: #ffd2ad;
+  }
+
+  .btn {
+    padding: 15px 40px;
+    font: bold 19px "Nunito", Arial, sans-serif;
+    color: #1a0f33;
+    background: linear-gradient(180deg, #ff9a45, #ff7518);
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #a34400, 0 0 24px rgba(255,117,24,.5);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #a34400; }
+  .btn:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+
+  .reply { margin-top: 18px; min-height: 26px; color: #ffe2c6; font-weight: bold; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+  <div id="stars"></div>
+  <div class="moon"></div>
+  <div class="bat">🦇</div>
+  <div class="bat">🦇</div>
+  <div class="bat">🦇</div>
+
+  <svg class="house" viewBox="0 0 800 190" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path d="M0 190 V150 Q200 120 400 150 T800 140 V190Z" fill="#0a0418"/>
+    <g fill="#0a0418">
+      <rect x="300" y="70" width="200" height="120"/>
+      <polygon points="285,72 400,10 515,72"/>
+      <rect x="450" y="25" width="26" height="50"/>
+      <rect x="150" y="110" width="12" height="80"/>
+      <circle cx="156" cy="100" r="30"/>
+      <rect x="640" y="100" width="12" height="90"/>
+      <circle cx="646" cy="92" r="26"/>
+    </g>
+    <g fill="#ffb347" class="window">
+      <rect x="330" y="100" width="28" height="36" rx="3"/>
+      <rect x="442" y="100" width="28" height="36" rx="3"/>
+      <rect x="386" y="48" width="28" height="30" rx="14"/>
+    </g>
+    <rect x="385" y="140" width="30" height="50" rx="14" fill="#1d0f3f"/>
+  </svg>
+
+  <main class="page">
+    <div class="ghost">👻</div>
+    <p class="pre">ТАНЫГ УРЬЖ БАЙНА</p>
+    <h1>Halloween Party</h1>
+    <p class="tagline">Хамгийн аймшигтай хувцсаараа ирээрэй!</p>
+
+    <div class="info">
+      <div class="row"><span class="ico">📅</span><div><small>Огноо</small><b>10-р сарын 31</b></div></div>
+      <div class="row"><span class="ico">🕖</span><div><small>Цаг</small><b>19:00</b></div></div>
+      <div class="row"><span class="ico">📍</span><div><small>Газар</small><b>SHANGRI-LA 4 давхар</b></div></div>
+    </div>
+
+    <div class="dress">🎃 Хувцас: Хамгийн сайхан костюмтай хүнд шагнал өгнө!</div>
+
+    <button class="btn" id="rsvp">Оролцоно</button>
+    <p class="reply" id="reply"></p>
+  </main>
+
+  <script>
+    // Од үүсгэх
+    var box = document.getElementById("stars");
+    for (var i = 0; i < 70; i++) {
+      var s = document.createElement("div");
+      s.className = "star";
+      s.style.left = Math.random() * 100 + "%";
+      s.style.top = Math.random() * 70 + "%";
+      s.style.animationDelay = Math.random() * 3 + "s";
+      box.appendChild(s);
+    }
+
+    // Оролцоно товч
+    document.getElementById("rsvp").addEventListener("click", function () {
+      document.getElementById("reply").textContent = "🦇 Баярлалаа! Харанхуйд уулзъя...";
+    });
+  </script>
+
+</body>
+</html>
