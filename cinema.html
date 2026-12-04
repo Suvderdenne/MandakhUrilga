@@ -1,0 +1,2675 @@
+<!doctype html>
+<html lang="mn">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>
+      Кино үдшийн урилга
+    </title>
+    <!-- Загвар: үндсэн харагдац, тохиргооны самбар, тайзны анимац -->
+    <style>
+      :root {
+        --a:#a36bdb;
+        --b:#ede1ff;
+        --ink:#39284c
+      }
+      
+      * {
+        box-sizing:border-box
+      }
+      
+      body {
+        margin:0;
+        min-height:100svh;
+        font:16px/1.6 'Segoe UI',sans-serif;
+        color:var(--ink);
+        background:radial-gradient(circle,#ffffffbb 2px,transparent 3px) 0 0/36px 36px,linear-gradient(120deg,var(--b),#dfedff)
+      }
+      
+      button,input,textarea,select {
+        font:inherit
+      }
+      
+      button {
+        cursor:pointer
+      }
+      
+      button:focus-visible {
+        outline:3px solid var(--a);
+        outline-offset:5px
+      }
+      
+      .top {
+        position:fixed;
+        inset:22px 26px auto;
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        z-index:8
+      }
+      
+      .brand {
+        font-size:12px;
+        letter-spacing:3px;
+        font-weight:750
+      }
+      
+      .pill {
+        background:#ffffffc9;
+        border:1px solid white;
+        border-radius:30px;
+        padding:10px 20px;
+        color:var(--ink);
+        backdrop-filter:blur(12px)
+      }
+      
+      main {
+        min-height:100svh;
+        display:grid;
+        place-items:center;
+        padding:110px 20px 55px
+      }
+      
+      .intro {
+        text-align:center;
+        transition:opacity .35s
+      }
+      
+      .eyebrow {
+        font-size:12px;
+        letter-spacing:3px;
+        opacity:.65;
+        text-transform:uppercase
+      }
+      
+      .intro h1 {
+        font-weight:400;
+        font-size:clamp(26px,5vw,40px);
+        letter-spacing:-1px;
+        margin:12px 0 70px
+      }
+      
+      .envelope {
+        position:relative;
+        display:block;
+        width:330px;
+        height:220px;
+        margin:auto;
+        border:0;
+        border-radius:20px;
+        background:var(--a);
+        box-shadow:0 25px 60px #9c72b74d;
+        animation:bob 3.5s ease-in-out infinite;
+        perspective:1000px;
+        isolation:isolate
+      }
+      
+      .paper {
+        position:absolute;
+        inset:20px 24px;
+        background:#fffafa;
+        z-index:-1;
+        border-radius:10px;
+        display:grid;
+        place-content:center;
+        color:var(--a);
+        font-size:45px;
+        transition:transform .8s .2s
+      }
+      
+      .paper small {
+        font-size:11px;
+        letter-spacing:3px
+      }
+      
+      .front {
+        position:absolute;
+        inset:0;
+        border-radius:18px;
+        background:linear-gradient(140deg,#ffffff77,#ffffff40),var(--a);
+        clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);
+        z-index:2;
+        box-shadow:inset 0 -5px #ffffff99
+      }
+      
+      .flap {
+        position:absolute;
+        inset:0;
+        background:var(--a);
+        clip-path:polygon(0 0,100% 0,50% 59%);
+        transform-origin:top;
+        transition:transform .65s;
+        z-index:4;
+        filter:brightness(1.13)
+      }
+      
+      .seal {
+        position:absolute;
+        left:calc(50% - 24px);
+        top:82px;
+        font-size:30px;
+        z-index:5;
+        transition:opacity .2s
+      }
+      
+      .face {
+        position:absolute;
+        left:0;
+        right:0;
+        bottom:35px;
+        z-index:3
+      }
+      
+      .eyes {
+        display:flex;
+        justify-content:center;
+        gap:55px
+      }
+      
+      .eye {
+        width:12px;
+        height:16px;
+        border-radius:50%;
+        background:#643d63;
+        position:relative;
+        animation:blink 5s infinite
+      }
+      
+      .eye:after {
+        content:'';
+        position:absolute;
+        width:4px;
+        height:4px;
+        top:3px;
+        left:3px;
+        border-radius:50%;
+        background:white
+      }
+      
+      .smile {
+        width:20px;
+        height:13px;
+        border-bottom:3px solid #643d63;
+        border-radius:50%;
+        margin:auto;
+        display:block
+      }
+      
+      .tap {
+        font-size:15px;
+        opacity:.7;
+        margin-top:38px
+      }
+      
+      .open .envelope {
+        animation:none
+      }
+      
+      .open .flap {
+        transform:rotateX(180deg);
+        z-index:-2
+      }
+      
+      .open .paper {
+        transform:translateY(-110px)
+      }
+      
+      .open .seal {
+        opacity:0
+      }
+      
+      .leaving {
+        opacity:0
+      }
+      
+      .card {
+        display:none;
+        width:min(100%,520px);
+        padding:42px 35px 28px;
+        border:1px solid white;
+        border-radius:28px;
+        background:#fffaffee;
+        box-shadow:0 25px 90px #74538926;
+        text-align:center
+      }
+      
+      .card.visible {
+        display:block;
+        animation:reveal .7s both
+      }
+      
+      .badge {
+        display:grid;
+        place-items:center;
+        margin:0 auto 20px;
+        width:86px;
+        height:86px;
+        border-radius:50%;
+        background:var(--b);
+        font-size:44px;
+        animation:bob 4s infinite
+      }
+      
+      .card h2 {
+        font:600 clamp(32px,6vw,46px)/1.25 Georgia,serif;
+        letter-spacing:-1px;
+        margin:16px 0
+      }
+      
+      .rule {
+        width:45px;
+        height:2px;
+        background:var(--a);
+        margin:23px auto
+      }
+      
+      .guest {
+        color:var(--a);
+        font-weight:600
+      }
+      
+      .message {
+        white-space:pre-line;
+        line-height:1.85;
+        color:#74687e
+      }
+      
+      .photo {
+        width:100%;
+        max-height:250px;
+        object-fit:cover;
+        border-radius:14px;
+        margin:15px 0
+      }
+      
+      .details {
+        display:grid;
+        grid-template-columns:1fr 1fr;
+        gap:12px;
+        margin:24px 0
+      }
+      
+      .detail {
+        background:var(--b);
+        border-radius:16px;
+        padding:15px 8px
+      }
+      
+      .detail small {
+        display:block;
+        font-size:12px;
+        opacity:.65;
+        margin-bottom:4px
+      }
+      
+      .detail strong {
+        font-size:15px
+      }
+      
+      .place {
+        font-weight:650
+      }
+      
+      .address {
+        font-size:14px;
+        opacity:.7
+      }
+      
+      .sender {
+        white-space:pre-line;
+        font-size:14px;
+        margin:24px 0
+      }
+      
+      .count {
+        font-size:13px;
+        color:var(--a);
+        margin:18px 0
+      }
+      
+      .primary {
+        border:0;
+        background:var(--a);
+        color:white;
+        border-radius:30px;
+        padding:12px 23px;
+        font-weight:600
+      }
+      
+      .replay {
+        display:block;
+        margin:16px auto 0;
+        background:transparent;
+        border:0;
+        color:#897791;
+        font-size:13px
+      }
+      
+      .overlay {
+        position:fixed;
+        inset:0;
+        background:#2a15364d;
+        backdrop-filter:blur(4px);
+        display:none;
+        z-index:19
+      }
+      
+      .overlay.show {
+        display:block
+      }
+      
+      .panel {
+        position:fixed;
+        right:0;
+        top:0;
+        bottom:0;
+        width:min(100%,420px);
+        background:#fffaff;
+        z-index:20;
+        padding:25px;
+        overflow-y:auto;
+        transform:translateX(110%);
+        transition:transform .3s;
+        box-shadow:-15px 0 70px #30203f20
+      }
+      
+      .panel.show {
+        transform:none
+      }
+      
+      .panel header {
+        display:flex;
+        justify-content:space-between;
+        align-items:center
+      }
+      
+      .panel h2 {
+        margin:0;
+        font-size:24px
+      }
+      
+      .close {
+        width:36px;
+        height:36px;
+        border:0;
+        border-radius:50%;
+        background:#eee4f5
+      }
+      
+      .panel p {
+        font-size:14px;
+        opacity:.7
+      }
+      
+      .panel label {
+        font-size:14px;
+        font-weight:600;
+        display:block;
+        margin:16px 0 5px
+      }
+      
+      .panel input:not([type=color]):not([type=checkbox]),.panel textarea,.panel select {
+        width:100%;
+        padding:10px;
+        border:1px solid #dfd3e8;
+        border-radius:10px;
+        background:white;
+        color:var(--ink)
+      }
+      
+      .panel textarea {
+        min-height:95px;
+        resize:vertical
+      }
+      
+      .row {
+        display:grid;
+        grid-template-columns:1fr 1fr;
+        gap:12px
+      }
+      
+      .colors {
+        display:flex;
+        gap:10px
+      }
+      
+      .swatch {
+        width:35px;
+        height:35px;
+        border-radius:50%;
+        border:3px solid white;
+        outline:1px solid #ddd
+      }
+      
+      .panel .primary {
+        width:100%;
+        margin-top:20px
+      }
+      
+      .link {
+        border:0;
+        background:transparent;
+        text-decoration:underline;
+        color:#7c6c84;
+        font-size:13px;
+        padding:10px 0
+      }
+      
+      .note {
+        font-size:12px!important
+      }
+      
+      .confetti {
+        position:fixed;
+        top:-25px;
+        width:10px;
+        height:15px;
+        pointer-events:none;
+        z-index:30;
+        animation:fall linear forwards
+      }
+      
+      .toast {
+        position:fixed;
+        bottom:25px;
+        left:50%;
+        transform:translate(-50%,30px);
+        opacity:0;
+        transition:.25s;
+        z-index:50;
+        background:var(--ink);
+        color:white;
+        padding:10px 20px;
+        border-radius:30px;
+        font-size:14px;
+        pointer-events:none
+      }
+      
+      .toast.show {
+        opacity:1;
+        transform:translate(-50%,0)
+      }
+      
+      @keyframes bob {
+        50% {
+          transform:translateY(-10px)
+        }
+      
+      }
+      
+      @keyframes blink {
+        0%,44%,48%,100% {
+          transform:scaleY(1)
+        }
+      
+        46% {
+          transform:scaleY(.1)
+        }
+      
+      }
+      
+      @keyframes reveal {
+        from {
+          opacity:0;
+          transform:translateY(35px) scale(.96)
+        }
+      
+        to {
+          opacity:1;
+          transform:none
+        }
+      
+      }
+      
+      @keyframes fall {
+        to {
+          transform:translate(var(--dx),110vh) rotate(720deg);
+          opacity:0
+        }
+      
+      }
+      
+      @media(max-width:480px) {
+        .top {
+          inset:18px 16px auto
+        }
+      
+        .brand {
+          font-size:10px;
+          letter-spacing:2px
+        }
+      
+        .pill {
+          font-size:13px;
+          padding:8px 13px
+        }
+      
+        .envelope {
+          width:280px;
+          height:190px
+        }
+      
+        .seal {
+          top:69px
+        }
+      
+        .face {
+          bottom:28px
+        }
+      
+        .intro h1 {
+          margin-bottom:55px
+        }
+      
+        .card {
+          padding:33px 24px
+        }
+      
+      }
+      
+      @media(prefers-reduced-motion:reduce) {
+        * {
+          animation:none!important;
+          transition:none!important
+        }
+      
+      }
+      
+      @media print {
+        body {
+          background:white
+        }
+      
+        .top,.panel,.overlay,.intro,.primary,.replay,.toast {
+          display:none!important
+        }
+      
+        main {
+          padding:0
+        }
+      
+        .card {
+          display:block!important;
+          box-shadow:none;
+          border:0
+        }
+      
+        .count {
+          display:none
+        }
+      
+      }
+      
+      body {
+        color:#f8ecff;
+        background:radial-gradient(ellipse at 50% 20%,#543e6d55,transparent 65%),var(--b);
+        overflow-x:hidden
+      }
+      
+      .brand {
+        color:#e9d7ff
+      }
+      
+      .pill {
+        background:#ffffff0c;
+        border-color:#ffffff30;
+        color:#f8ecff
+      }
+      
+      .intro {
+        position:relative;
+        z-index:2
+      }
+      
+      .intro h1 {
+        font-size:clamp(36px,7vw,65px);
+        font-weight:750;
+        max-width:650px;
+        line-height:1.1;
+        margin:20px auto 55px
+      }
+      
+      .eyebrow {
+        opacity:.8;
+        color:var(--a)
+      }
+      
+      .envelope {
+        width:min(360px,82vw);
+        height:190px;
+        border-radius:16px;
+        background:linear-gradient(130deg,#ffe3b0,var(--a));
+        box-shadow:0 30px 80px #0008;
+        overflow:visible;
+        transform:rotate(-5deg);
+        color:#302236;
+        animation:ticketFloat 4s ease-in-out infinite
+      }
+      
+      .envelope:before,.envelope:after {
+        content:'';
+        position:absolute;
+        width:32px;
+        height:32px;
+        background:var(--b);
+        border-radius:50%;
+        top:calc(50% - 16px);
+        z-index:6
+      }
+      
+      .envelope:before {
+        left:-16px
+      }
+      
+      .envelope:after {
+        right:-16px
+      }
+      
+      .paper {
+        inset:14px;
+        z-index:1;
+        background:none;
+        border:1px solid #664b4344;
+        display:flex;
+        flex-direction:column;
+        gap:0;
+        align-items:center;
+        justify-content:center;
+        transform:none!important;
+        color:#38213f
+      }
+      
+      .paper small {
+        font-size:11px;
+        font-weight:700;
+        letter-spacing:4px
+      }
+      
+      .front,.flap,.face,.seal {
+        display:none
+      }
+      
+      .tap {
+        color:#e7d5ef
+      }
+      
+      .card {
+        position:relative;
+        z-index:3;
+        width:min(100%,590px);
+        background:#20192dee;
+        border-color:#ffffff20;
+        box-shadow:0 30px 100px #0007;
+        border-radius:var(--round,28px);
+        color:#f7efff;
+        overflow:hidden
+      }
+      
+      .card:before {
+        content:'';
+        position:absolute;
+        top:0;
+        left:0;
+        right:0;
+        height:5px;
+        background:linear-gradient(90deg,transparent,var(--a),transparent)
+      }
+      
+      .card h2 {
+        font-family:var(--heading,'Segoe UI',sans-serif);
+        font-weight:750
+      }
+      
+      .badge {
+        background:#ffffff0a;
+        border:1px solid #ffffff12
+      }
+      
+      .message {
+        color:#d4c5dd
+      }
+      
+      .details .detail {
+        background:#ffffff08;
+        border:1px solid #ffffff12
+      }
+      
+      .detail small {
+        color:var(--a)
+      }
+      
+      .primary {
+        color:#2d2033
+      }
+      
+      .panel {
+        color:#39284c
+      }
+      
+      .panel .primary {
+        color:#2d2033
+      }
+      
+      .panel .primary#download {
+        color:white
+      }
+      
+      .replay {
+        color:#baa8c6
+      }
+      
+      .scene {
+        position:fixed;
+        inset:0;
+        overflow:hidden;
+        pointer-events:none;
+        z-index:0
+      }
+      
+      .beam {
+        position:absolute;
+        top:-20vh;
+        width:45vw;
+        height:150vh;
+        background:linear-gradient(#ffdbb228,transparent 75%);
+        clip-path:polygon(48% 0,52% 0,100% 100%,0 100%);
+        transform-origin:50% 0;
+        filter:blur(7px);
+        animation:sweep 12s ease-in-out infinite
+      }
+      
+      .beam.one {
+        left:0;
+        rotate:-28deg
+      }
+      
+      .beam.two {
+        right:0;
+        rotate:28deg;
+        animation-delay:-6s
+      }
+      
+      .star {
+        position:absolute;
+        color:#fff3c7;
+        animation:twinkle 3s ease-in-out infinite
+      }
+      
+      .curtains {
+        position:fixed;
+        inset:0;
+        z-index:12;
+        pointer-events:none;
+        visibility:hidden
+      }
+      
+      .curtains.run {
+        visibility:visible
+      }
+      
+      .curtain {
+        position:absolute;
+        top:0;
+        bottom:0;
+        width:51%;
+        background:repeating-linear-gradient(90deg,#491334,#772346 6%,#a24262 13%,#5d193b 20%);
+        box-shadow:0 0 50px #0009;
+        transition:transform 1.1s cubic-bezier(.7,0,.25,1)
+      }
+      
+      .curtain.left {
+        left:0
+      }
+      
+      .curtain.right {
+        right:0
+      }
+      
+      .curtains.part .left {
+        transform:translateX(-104%)
+      }
+      
+      .curtains.part .right {
+        transform:translateX(104%)
+      }
+      
+      .moviebox {
+        padding:20px;
+        border:1px dashed #ffffff38;
+        border-radius:16px;
+        margin:22px 0;
+        text-align:left
+      }
+      
+      .moviebox small {
+        color:var(--a);
+        letter-spacing:2px;
+        font-size:12px
+      }
+      
+      .moviebox h3 {
+        font-size:22px;
+        line-height:1.3;
+        margin:8px 0 16px
+      }
+      
+      .moviebox p {
+        font-size:14px;
+        margin:6px 0;
+        color:#d3c3de
+      }
+      
+      .rsvp {
+        margin:14px auto;
+        display:block;
+        background:transparent;
+        color:var(--a);
+        border:1px solid var(--a);
+        padding:10px 24px;
+        border-radius:30px
+      }
+      
+      .musicButton {
+        position:fixed;
+        bottom:22px;
+        left:22px;
+        z-index:9;
+        border:1px solid #ffffff30;
+        background:#241a35c9;
+        color:#eee1f9;
+        border-radius:30px;
+        padding:10px 15px;
+        font-size:13px
+      }
+      
+      .card.visible {
+        animation:cinemaReveal 1s both
+      }
+      
+      .confetti {
+        font-size:26px;
+        width:auto;
+        height:auto;
+        background:none!important
+      }
+      
+      .sectionTitle {
+        font-size:12px;
+        letter-spacing:3px;
+        color:#9369ac;
+        border-top:1px solid #e8dced;
+        padding-top:23px;
+        margin-top:27px;
+        font-weight:700
+      }
+      
+      .panel input[type=range] {
+        padding:0!important;
+        accent-color:#9d65c4
+      }
+      
+      .toggleRow {
+        display:flex!important;
+        justify-content:space-between;
+        gap:15px
+      }
+      
+      .panel .preset {
+        display:flex;
+        gap:7px;
+        flex-wrap:wrap
+      }
+      
+      .preset button {
+        background:#eee4f6;
+        border:0;
+        border-radius:20px;
+        padding:8px 12px;
+        font-size:13px;
+        color:#533565
+      }
+      
+      .panel details {
+        border-bottom:1px solid #eadfee;
+        padding-bottom:16px
+      }
+      
+      .panel summary {
+        font-weight:700;
+        cursor:pointer;
+        padding:15px 0
+      }
+      
+      .ack {
+        color:var(--a);
+        font-size:14px
+      }
+      
+      .no-motion * {
+        animation:none!important
+      }
+      
+      .no-lights .scene {
+        display:none
+      }
+      
+      @keyframes ticketFloat {
+        50% {
+          transform:translateY(-13px) rotate(3deg)
+        }
+      
+      }
+      
+      @keyframes sweep {
+        50% {
+          transform:rotate(30deg)
+        }
+      
+      }
+      
+      @keyframes twinkle {
+        50% {
+          opacity:.2;
+          transform:scale(.6)
+        }
+      
+      }
+      
+      @keyframes cinemaReveal {
+        from {
+          opacity:0;
+          transform:scale(.88) translateY(25px);
+          filter:blur(10px)
+        }
+      
+        to {
+          opacity:1;
+          transform:none;
+          filter:blur(0)
+        }
+      
+      }
+      
+      @media print {
+        .scene,.curtains,.musicButton {
+          display:none
+        }
+      
+        .card {
+          background:white;
+          color:#21172d
+        }
+      
+        .message,.moviebox p {
+          color:#3d3044
+        }
+      
+        .moviebox {
+          border-color:#aaa
+        }
+      
+      }
+      
+      .panel {
+        width:min(100%,480px)
+      }
+      
+      .blockItem {
+        border:1px solid #e3d8eb;
+        border-radius:12px;
+        margin:9px 0;
+        background:white;
+        overflow:hidden
+      }
+      
+      .blockHeader {
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        gap:5px;
+        padding:10px
+      }
+      
+      .blockHeader>span {
+        font-size:13px;
+        font-weight:650;
+        min-width:0;
+        overflow-wrap:anywhere
+      }
+      
+      .blockActions {
+        display:flex;
+        gap:3px;
+        flex-shrink:0
+      }
+      
+      .blockActions button {
+        background:#f2eaf7;
+        border:0;
+        border-radius:6px;
+        width:28px;
+        height:29px;
+        color:#634478;
+        padding:0;
+        font-size:15px
+      }
+      
+      .blockActions button:disabled {
+        opacity:.25;
+        cursor:default
+      }
+      
+      .blockItem details {
+        padding:0 12px 12px;
+        border:0
+      }
+      
+      .blockItem summary {
+        font-size:13px;
+        padding:3px 0;
+        color:#8c609f
+      }
+      
+      .blockItem label {
+        font-size:12px
+      }
+      
+      .blockItem textarea {
+        min-height:80px
+      }
+      
+      .blockTools {
+        display:flex;
+        gap:6px;
+        flex-wrap:wrap;
+        margin:10px 0
+      }
+      
+      .blockTools button,.addBlockRow button {
+        border:0;
+        background:#e8d9f2;
+        border-radius:8px;
+        color:#57376e;
+        padding:8px 10px;
+        font-size:12px
+      }
+      
+      .blockTools button:disabled {
+        opacity:.35
+      }
+      
+      .addBlockRow {
+        display:flex;
+        gap:7px
+      }
+      
+      .addBlockRow select {
+        flex:1;
+        min-width:0
+      }
+      
+      .addBlockRow button {
+        white-space:nowrap;
+        background:#9a67bb;
+        color:white
+      }
+      
+      #builderControls input[type=color] {
+        width:100%;
+        height:36px;
+        border:0;
+        background:transparent
+      }
+      
+      #builderControls {
+        border-top:2px solid #ddcce9;
+        margin-top:24px
+      }
+      
+      .contentBlock {
+        margin-block:var(--block-gap,18px)
+      }
+      
+      .contentBlock[hidden] {
+        display:none!important
+      }
+      
+      .contentBlock:empty {
+        display:none
+      }
+      
+      .card[data-spacing=compact] {
+        --block-gap:9px
+      }
+      
+      .card[data-spacing=airy] {
+        --block-gap:30px
+      }
+      
+      .card .message,.card .sender,.card .place,.card .address {
+        font-size:inherit;
+        color:inherit
+      }
+      
+      .card .message,.card .address {
+        opacity:.8
+      }
+      
+      .card .details,.card .moviebox {
+        margin:0
+      }
+      
+      .card .guest {
+        margin:0
+      }
+      
+      .customBlock h3 {
+        font-size:1.2em;
+        line-height:1.35;
+        margin:0 0 12px;
+        color:var(--a)
+      }
+      
+      .customBlock p {
+        white-space:pre-line;
+        margin:0;
+        color:inherit;
+        font-size:inherit
+      }
+      
+      .customBlock.note {
+        background:#ffffff0b;
+        border:1px solid #ffffff20;
+        border-left:3px solid var(--a);
+        border-radius:12px;
+        padding:20px;
+        font-size:inherit!important
+      }
+      
+      .customBlock img {
+        width:100%;
+        max-height:360px;
+        object-fit:cover;
+        border-radius:14px
+      }
+      
+      .customBlock ul {
+        list-style:none;
+        padding:0;
+        margin:0;
+        text-align:left
+      }
+      
+      .customBlock li {
+        padding:12px;
+        border-bottom:1px solid #ffffff1c;
+        font-size:inherit
+      }
+      
+      .customLink {
+        display:inline-block;
+        background:var(--a);
+        color:#21172b;
+        padding:11px 24px;
+        border-radius:25px;
+        text-decoration:none;
+        font-weight:650
+      }
+      
+      .customLink[aria-disabled] {
+        opacity:.5;
+        cursor:default
+      }
+      
+      .customBlock hr {
+        border:0;
+        height:1px;
+        background:linear-gradient(90deg,transparent,var(--a),transparent);
+        margin:20px 0
+      }
+      
+      .emptyPhoto {
+        padding:30px;
+        border:1px dashed #ffffff40;
+        border-radius:14px;
+        opacity:.6
+      }
+      
+      .card[data-photo-shape=square] img {
+        border-radius:0
+      }
+      
+      .card[data-photo-shape=circle] img {
+        width:220px;
+        height:220px;
+        border-radius:50%;
+        object-fit:cover
+      }
+      
+      .card[data-photo-shape=rounded] img {
+        border-radius:18px
+      }
+      
+      #blockHost {
+        min-width:0
+      }
+      
+      .card .badge {
+        margin-bottom:0
+      }
+      
+      .card .sender {
+        margin:0
+      }
+      
+      .contentBlock .primary,.contentBlock .rsvp {
+        max-width:100%
+      }
+      
+      .contentBlock .rsvp {
+        margin:0 auto
+      }
+      
+      .card h2 {
+        margin:0
+      }
+      
+      .card .address {
+        overflow-wrap:anywhere
+      }
+      
+      .card .customBlock.image img {
+        max-width:100%
+      }
+      
+      .panel #builderControls .sectionTitle {
+        margin-top:22px
+      }
+      
+      .card .contentBlock.text {
+        overflow-wrap:anywhere
+      }
+      
+      @media(max-width:480px) {
+        .blockActions button {
+          width:25px
+        }
+      
+        .blockHeader {
+          padding:8px
+        }
+      
+        .blockHeader>span {
+          font-size:12px
+        }
+      
+      }
+      
+      @media print {
+        .contentBlock {
+          break-inside:avoid
+        }
+      
+        .customBlock.note {
+          border-color:#aaa
+        }
+      
+        .card .customBlock p,.card .customBlock li {
+          color:#21172d
+        }
+      
+      }
+      
+      body {
+        background:radial-gradient(ellipse at 50% 38%,#623c6d44,transparent 60%),radial-gradient(ellipse at 15% 80%,#203d6255,transparent 60%),var(--b)
+      }
+      
+      main {
+        perspective:1400px
+      }
+      
+      .intro {
+        perspective:1200px;
+        transform-style:preserve-3d;
+        width:min(100%,950px)
+      }
+      
+      .intro h1 {
+        position:relative;
+        z-index:3;
+        font-size:clamp(38px,6vw,76px);
+        max-width:800px;
+        line-height:1.03;
+        letter-spacing:-3px;
+        margin-bottom:28px;
+        text-shadow:0 6px 40px #0005
+      }
+      
+      .intro>.eyebrow {
+        letter-spacing:4px
+      }
+      
+      .intro .tap {
+        font-size:13px;
+        letter-spacing:.7px;
+        margin-top:34px
+      }
+      
+      .envelope {
+        margin-top:50px;
+        width:min(360px,78vw);
+        height:195px;
+        transform-style:preserve-3d;
+        transform:rotateX(var(--rx,12deg)) rotateY(var(--ry,-12deg)) rotateZ(-5deg);
+        animation:ticket3d 5s ease-in-out infinite;
+        transition:box-shadow .3s;
+        box-shadow:0 4px 0 #9c6939,0 8px 0 #81532f,0 12px 0 #603a28,20px 40px 70px #0009;
+        will-change:transform
+      }
+      
+      .envelope:hover {
+        box-shadow:0 4px 0 #9c6939,0 8px 0 #81532f,0 12px 0 #603a28,20px 45px 80px #000b,0 0 70px #ffbd6922
+      }
+      
+      .paper {
+        transform:translateZ(18px)!important;
+        border:1px solid #7b493766;
+        inset:14px 22px;
+        overflow:hidden
+      }
+      
+      .paper:before {
+        content:'ТАНД ЗОРИУЛАВ';
+        font-size:11px;
+        letter-spacing:6px;
+        color:#4d2e30;
+        margin:0 0 3px
+      }
+      
+      .paper:after {
+        content:'┃│┃┃│┃│┃┃│┃┃│┃┃│┃│';
+        font-size:14px;
+        letter-spacing:2px;
+        color:#5c342b;
+        margin-top:5px;
+        opacity:.8
+      }
+      
+      .paper small {
+        font-size:10px
+      }
+      
+      .paper #paperIcon {
+        font-size:42px;
+        line-height:1.2
+      }
+      
+      .envelope.depart {
+        animation:ticketDepart .65s forwards!important;
+        pointer-events:none
+      }
+      
+      .introPoster {
+        display:flex;
+        justify-content:center;
+        gap:12px;
+        align-items:center;
+        color:#e4c9e9;
+        font-size:12px;
+        margin:18px 0 -10px;
+        letter-spacing:2px
+      }
+      
+      .introPoster span {
+        border:1px solid #ffffff20;
+        background:#ffffff05;
+        border-radius:30px;
+        padding:6px 14px
+      }
+      
+      .introPoster b {
+        font-weight:400;
+        color:var(--a)
+      }
+      
+      .threeScene {
+        position:fixed;
+        inset:0;
+        overflow:hidden;
+        pointer-events:none;
+        z-index:1;
+        perspective:1000px;
+        transform-style:preserve-3d
+      }
+      
+      .floorGrid {
+        position:absolute;
+        width:160vw;
+        height:100vh;
+        left:-30vw;
+        top:65vh;
+        transform:rotateX(70deg);
+        transform-origin:50% 0;
+        background:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);
+        background-size:70px 70px;
+        mask-image:linear-gradient(#0008,transparent 70%)
+      }
+      
+      .orbit {
+        position:absolute;
+        transform-style:preserve-3d;
+        animation:objectFloat 6s ease-in-out infinite
+      }
+      
+      .popOrbit {
+        left:max(4vw,10px);
+        top:46%;
+        rotate:-16deg
+      }
+      
+      .cup {
+        width:116px;
+        height:130px;
+        position:relative;
+        transform-style:preserve-3d;
+        transform:rotateY(-23deg) rotateX(-8deg);
+        filter:drop-shadow(14px 28px 18px #0007)
+      }
+      
+      .cupBody {
+        position:absolute;
+        inset:25px 0 0;
+        background:repeating-linear-gradient(90deg,#e96a75 0 17px,#ffe5c5 17px 34px);
+        clip-path:polygon(0 0,100% 0,85% 100%,15% 100%);
+        border-radius:4px 4px 23px 23px;
+        box-shadow:inset -20px 0 20px #31143055
+      }
+      
+      .cupBody:after {
+        content:'POP\A CORN';
+        white-space:pre;
+        position:absolute;
+        left:25px;
+        right:25px;
+        top:28px;
+        background:#fff0d5;
+        border-radius:50%;
+        text-align:center;
+        font-size:13px;
+        line-height:1.1;
+        font-weight:900;
+        color:#ab3b52;
+        padding:13px 0;
+        rotate:-8deg
+      }
+      
+      .kernel {
+        position:absolute;
+        width:25px;
+        height:24px;
+        left:var(--kx);
+        top:var(--ky);
+        border-radius:45% 60% 35% 50%;
+        background:radial-gradient(circle at 35% 26%,#fffef0 5%,#fff0bb 38%,#d49c48 90%);
+        box-shadow:inset -4px -4px 7px #c17d3044,2px 3px 4px #0002;
+        transform:translateZ(var(--kz)) rotate(var(--kr));
+        animation:kernelWiggle 4s ease-in-out infinite;
+        animation-delay:var(--kd)
+      }
+      
+      .clapOrbit {
+        right:5%;
+        top:31%;
+        animation-delay:-3s
+      }
+      
+      .clapper {
+        width:125px;
+        height:103px;
+        background:linear-gradient(135deg,#303548,#111827);
+        border:1px solid #788097;
+        border-radius:9px;
+        transform:rotateY(20deg) rotateZ(12deg);
+        box-shadow:8px 8px 0 #080e1b,15px 22px 35px #0006;
+        position:relative;
+        text-align:center;
+        padding-top:40px;
+        color:#ecebdb;
+        font-size:11px;
+        letter-spacing:3px
+      }
+      
+      .clapper:before {
+        content:'';
+        position:absolute;
+        top:-10px;
+        left:0;
+        right:0;
+        height:27px;
+        background:repeating-linear-gradient(125deg,#ecebd9 0 15px,#21283a 15px 30px);
+        border-radius:5px;
+        transform-origin:left bottom;
+        animation:clap 4.5s infinite
+      }
+      
+      .clapper:after {
+        content:'TAKE 01';
+        display:block;
+        font-size:9px;
+        letter-spacing:2px;
+        margin-top:8px;
+        border-top:1px solid #ffffff28;
+        padding-top:5px
+      }
+      
+      .filmOrbit {
+        right:10%;
+        bottom:10%;
+        animation-delay:-1s
+      }
+      
+      .filmReel {
+        width:85px;
+        height:85px;
+        border-radius:50%;
+        background:radial-gradient(circle at 50% 50%,#111827 0 7%,transparent 8%),radial-gradient(circle at 50% 22%,#171b2b 0 13%,transparent 14%),radial-gradient(circle at 78% 50%,#171b2b 0 13%,transparent 14%),radial-gradient(circle at 50% 78%,#171b2b 0 13%,transparent 14%),radial-gradient(circle at 22% 50%,#171b2b 0 13%,transparent 14%),linear-gradient(140deg,#d4c7da,#63596f);
+        border:3px solid #a29aae;
+        box-shadow:5px 7px 0 #42394e,12px 14px 25px #0008;
+        animation:reelSpin 18s linear infinite
+      }
+      
+      .depthDust {
+        position:absolute;
+        font-size:var(--ds);
+        color:#f9d7a1;
+        opacity:.5;
+        animation:dustDepth var(--dt) ease-in-out infinite;
+        animation-delay:var(--dd);
+        text-shadow:0 0 12px #ffc16b77
+      }
+      
+      .halo {
+        position:absolute;
+        width:440px;
+        height:180px;
+        border:1px solid #ffce8f1c;
+        left:calc(50% - 220px);
+        top:65%;
+        border-radius:50%;
+        transform:rotateX(65deg);
+        box-shadow:0 0 90px #ffb9650a,inset 0 0 40px #ffb9650a
+      }
+      
+      .card {
+        transform-style:preserve-3d;
+        transition:box-shadow .25s;
+        box-shadow:0 8px 0 #080915,0 15px 0 #08091577,0 40px 100px #0008
+      }
+      
+      .card .badge {
+        box-shadow:0 5px 0 #0003,0 10px 30px #0002;
+        transform:translateZ(20px)
+      }
+      
+      .card.visible {
+        animation:card3DEnter 1s cubic-bezier(.2,.8,.2,1) both
+      }
+      
+      .card .customBlock.note {
+        backdrop-filter:blur(10px)
+      }
+      
+      .scene .beam {
+        animation-duration:9s
+      }
+      
+      .curtains {
+        perspective:1000px
+      }
+      
+      .curtain {
+        transform-style:preserve-3d
+      }
+      
+      .curtains.part .left {
+        transform:translateX(-104%) rotateY(15deg)
+      }
+      
+      .curtains.part .right {
+        transform:translateX(104%) rotateY(-15deg)
+      }
+      
+      .three-disabled .threeScene {
+        display:none
+      }
+      
+      .three-disabled .envelope {
+        transform:rotate(-4deg);
+        animation:bob 4s infinite
+      }
+      
+      .three-paused * {
+        animation-play-state:paused!important
+      }
+      
+      .three-paused .envelope.depart {
+        animation-play-state:running!important
+      }
+      
+      @keyframes ticket3d {
+        0%,100% {
+          transform:translateY(0) rotateX(var(--rx,12deg)) rotateY(var(--ry,-12deg)) rotateZ(-5deg)
+        }
+      
+        50% {
+          transform:translateY(-15px) rotateX(var(--rx,5deg)) rotateY(var(--ry,10deg)) rotateZ(3deg)
+        }
+      
+      }
+      
+      @keyframes ticketDepart {
+        to {
+          transform:translateZ(400px) rotateY(30deg) translateY(-40px);
+          opacity:0;
+          filter:blur(6px)
+        }
+      
+      }
+      
+      @keyframes objectFloat {
+        50% {
+          transform:translateY(-24px) rotateY(15deg) rotateZ(6deg)
+        }
+      
+      }
+      
+      @keyframes reelSpin {
+        to {
+          rotate:360deg
+        }
+      
+      }
+      
+      @keyframes clap {
+        0%,75%,100% {
+          rotate:0deg
+        }
+      
+        82%,88% {
+          rotate:-24deg
+        }
+      
+        92% {
+          rotate:0deg
+        }
+      
+      }
+      
+      @keyframes kernelWiggle {
+        50% {
+          translate:0 -4px
+        }
+      
+      }
+      
+      @keyframes dustDepth {
+        50% {
+          transform:translate3d(15px,-25px,50px);
+          opacity:.9
+        }
+      
+      }
+      
+      @keyframes card3DEnter {
+        from {
+          opacity:0;
+          transform:rotateX(14deg) translateY(70px) scale(.9);
+          filter:blur(8px)
+        }
+      
+        to {
+          opacity:1;
+          transform:none;
+          filter:blur(0)
+        }
+      
+      }
+      
+      @media(max-width:850px) {
+        .popOrbit {
+          left:-30px;
+          top:68%;
+          scale:.7
+        }
+      
+        .clapOrbit {
+          right:-30px;
+          top:21%;
+          scale:.65
+        }
+      
+        .filmOrbit {
+          right:4%;
+          bottom:6%;
+          scale:.65
+        }
+      
+        .intro h1 {
+          letter-spacing:-1.5px
+        }
+      
+        .depthDust:nth-last-child(n+15) {
+          display:none
+        }
+      
+      }
+      
+      @media(prefers-reduced-motion:reduce) {
+        .envelope {
+          transform:none!important
+        }
+      
+        .threeScene {
+          display:none
+        }
+      
+        .card.visible {
+          animation:none
+        }
+      
+        .envelope.depart {
+          opacity:0
+        }
+      
+      }
+      
+      @media print {
+        .threeScene {
+          display:none
+        }
+      
+        .card {
+          box-shadow:none
+        }
+      
+      }
+    </style>
+  </head>
+  <body>
+    <div class="scene" id="scene" aria-hidden="true">
+      <div class="beam one">
+      </div>
+      <div class="beam two">
+      </div>
+    </div>
+    <div class="curtains" id="curtains" aria-hidden="true">
+      <div class="curtain left">
+      </div>
+      <div class="curtain right">
+      </div>
+    </div>
+    <button class="musicButton" id="musicButton">
+      ♫ Дуу асаах
+    </button>
+    <div class="top">
+      <span class="brand">
+        MOONLIGHT CINEMA ✦
+      </span>
+      <button class="pill" id="edit">
+        ✎ Урилга өөрчлөх
+      </button>
+    </div>
+    <!-- Урилгын эхлэх дэлгэц ба нээгдсэн карт -->
+    <main>
+      <section class="intro" id="intro">
+        <p class="eyebrow">
+          ONE NIGHT · GOOD MOVIE · GREAT COMPANY
+        </p>
+        <h1>
+          Өнөө орой гол дүр нь Та.
+        </h1>
+        <button class="envelope" id="envelope" aria-label="Кино тасалбарыг нээх">
+          <span class="paper">
+            <span id="paperIcon">
+              🎓
+            </span>
+            <small>
+              ТА УРИГДЛАА
+            </small>
+          </span>
+          <span class="front">
+          </span>
+          <span class="flap">
+          </span>
+          <span class="seal">
+            💌
+          </span>
+          <span class="face">
+            <span class="eyes">
+              <i class="eye">
+              </i>
+              <i class="eye">
+              </i>
+            </span>
+            <i class="smile">
+            </i>
+          </span>
+        </button>
+        <p class="tap">
+          Тасалбараа дарж кино үдэшдээ нэвтрээрэй
+        </p>
+      </section>
+      <article class="card" id="card">
+        <div class="badge" id="badge">
+        </div>
+        <p class="eyebrow">
+          ТАСАЛБАР · НЭГ ОРОЙН ЭРХ
+        </p>
+        <h2 id="title">
+        </h2>
+        <div class="rule">
+        </div>
+        <p class="guest" id="guest">
+        </p>
+        <p class="message" id="message">
+        </p>
+        <img class="photo" id="photo" alt="Урилгын зураг" hidden>
+        <div class="details">
+          <div class="detail">
+            <small>
+              ХЭЗЭЭ
+            </small>
+            <strong id="dateText">
+            </strong>
+          </div>
+          <div class="detail">
+            <small>
+              ХЭДЭН ЦАГТ
+            </small>
+            <strong id="timeText">
+            </strong>
+          </div>
+        </div>
+        <div class="place" id="place">
+        </div>
+        <div class="address" id="address">
+        </div>
+        <div class="count" id="count">
+        </div>
+        <p class="sender" id="sender">
+        </p>
+        <button class="primary" id="calendar">
+          Календарьт нэмэх
+        </button>
+        <button class="replay" id="replay">
+          Хөшгийг дахин нээх ↻
+        </button>
+      </article>
+    </main>
+    <div class="overlay" id="overlay">
+    </div>
+    <!-- Хэрэглэгчийн тохиргооны самбар -->
+    <aside class="panel" id="panel" aria-label="Урилгын тохиргоо" inert>
+      <header>
+        <h2>
+          Өөрийнхөөрөө ✦
+        </h2>
+        <button class="close" id="close" aria-label="Хаах">
+          ✕
+        </button>
+      </header>
+      <p>
+        Бичвэр, өнгө, зургаа сонгоод өөрийн урилгаа бүтээгээрэй.
+      </p>
+      <form id="form">
+        <label for="fTitle">
+          Баярын нэр
+        </label>
+        <input id="fTitle" name="title" maxlength="100">
+        <label for="fGuest">
+          Хэнд зориулсан
+        </label>
+        <input id="fGuest" name="guest">
+        <label for="fMessage">
+          Урилгын бичвэр
+        </label>
+        <textarea id="fMessage" name="message">
+        </textarea>
+        <div class="row">
+          <div>
+            <label for="fDate">
+              Огноо
+            </label>
+            <input id="fDate" name="date" type="date" required>
+          </div>
+          <div>
+            <label for="fTime">
+              Цаг
+            </label>
+            <input id="fTime" name="time" type="time" required>
+          </div>
+        </div>
+        <label for="fPlace">
+          Болох газар
+        </label>
+        <input id="fPlace" name="place">
+        <label for="fAddress">
+          Хаяг
+        </label>
+        <input id="fAddress" name="address">
+        <label for="fSender">
+          Урьж буй хүн / анги
+        </label>
+        <input id="fSender" name="sender">
+        <label for="fEmoji">
+          Тэмдэг
+        </label>
+        <select id="fEmoji" name="emoji">
+          <option>
+            🍿
+          </option>
+          <option>
+            🎬
+          </option>
+          <option>
+            🌙
+          </option>
+          <option>
+            🪩
+          </option>
+          <option>
+            🌸
+          </option>
+          <option>
+            ✨
+          </option>
+          <option>
+            🎨
+          </option>
+          <option>
+            🎵
+          </option>
+          <option>
+            📚
+          </option>
+          <option>
+            💌
+          </option>
+        </select>
+        <label>
+          Өнгөний сонголт
+        </label>
+        <div class="colors">
+          <button type="button" class="swatch" data-a="#a36bdb" data-b="#ede1ff" style="background:#a36bdb" aria-label="Нил ягаан">
+          </button>
+          <button type="button" class="swatch" data-a="#e16c9b" data-b="#ffe1ef" style="background:#e16c9b" aria-label="Ягаан">
+          </button>
+          <button type="button" class="swatch" data-a="#448e86" data-b="#ddf3ed" style="background:#448e86" aria-label="Ногоон">
+          </button>
+          <button type="button" class="swatch" data-a="#5985d5" data-b="#e1ebff" style="background:#5985d5" aria-label="Цэнхэр">
+          </button>
+          <input type="color" id="fAccent" name="accent" aria-label="Өөр өнгө" style="width:42px;height:35px;border:0;background:none">
+        </div>
+        <label for="upload">
+          Өөрийн зураг
+        </label>
+        <input type="file" id="upload" accept="image/*">
+        <button type="button" class="link" id="remove">
+          Зураг арилгах
+        </button>
+        <label>
+          <input type="checkbox" id="fConfetti">
+          Нээхэд өнгөт цаас цацруулах
+        </label>
+        <button class="primary" type="submit">
+          Хадгалаад урилга харах
+        </button>
+        <button class="primary" type="button" id="download" style="background:#39284c">
+          Бэлэн HTML татах
+        </button>
+        <p class="note">
+          Татсан HTML дотор бичвэр, зураг тань хадгалагдана. Найздаа тэр файлаа илгээж болно.
+        </p>
+      </form>
+    </aside>
+    <div class="toast" id="toast" role="status">
+    </div>
+    <!-- Анхны мэдээлэл: нэр, огноо, газар болон өнгийг эндээс засна -->
+    <script id="config" type="application/json">
+      {
+        "title": "Гэр бүлийн кино үдэш",
+        "guest": "Хамгийн гоё суудал Танд зориулагдсан!",
+        "message": "Попкорноо бэлдээд, тухтай суудлаа эзлээрэй.\n\nХамтдаа инээж, догдолж, нэгэн сайхан киног үзэх дулаахан үдэшдээ Таныг урьж байна.",
+        "date": "2026-12-12",
+        "time": "18:00",
+        "place": "Манай гэрийн жижиг кино театр",
+        "address": "Хаягаа энд бичээрэй",
+        "sender": "Хүндэтгэсэн, Д.Дорж",
+        "emoji": "🍿",
+        "accent": "#ffbd69",
+        "bg": "#251d38",
+        "photo": "",
+        "confetti": true,
+        "font": "modern",
+        "effect": "popcorn",
+        "density": "35",
+        "speed": "normal",
+        "radius": "28",
+        "movie": "Киноны нэрээ энд бичээрэй",
+        "dress": "Тухтай хувцас + дулаахан оймс",
+        "snack": "Попкорн, жүүс, амттан",
+        "music": "",
+        "volume": "35",
+        "countdown": true,
+        "lights": true,
+        "sound": true
+      }
+    </script>
+    <script>
+      // Үндсэн өгөгдөл, урилга нээх, зураг болон HTML татах
+      const $ = id => document.getElementById(id), keys = ['title', 'guest', 'message', 'date', 'time', 'place', 'address', 'sender', 'emoji', 'accent'];
+      let data = JSON.parse($('config').textContent), opening = false;
+      const storage = 'cinema-party-v1';
+      try {
+          if (!document.documentElement.hasAttribute('data-exported'))
+              data = { ...data, ...JSON.parse(localStorage.getItem(storage) || '{}') };
+      }
+      catch { }
+      function toast(t) { $('toast').textContent = t; $('toast').classList.add('show'); setTimeout(() => $('toast').classList.remove('show'), 2800); }
+      function render() { ['title', 'guest', 'message', 'place', 'address', 'sender'].forEach(k => $(k).textContent = data[k]); $('badge').textContent = $('paperIcon').textContent = data.emoji; document.documentElement.style.setProperty('--a', data.accent); document.documentElement.style.setProperty('--b', data.bg); $('photo').hidden = !data.photo; if (data.photo)
+          $('photo').src = data.photo;
+      else
+          $('photo').removeAttribute('src'); const d = new Date(data.date + 'T12:00:00'); $('dateText').textContent = isNaN(d) ? 'Огноогоо сонгоорой' : d.toLocaleDateString('mn-MN', { year: 'numeric', month: 'long', day: 'numeric' }); $('timeText').textContent = data.time; document.title = data.title + ' — Урилга'; tick(); }
+      function tick() { const t = new Date(data.date + 'T' + data.time) - Date.now(); $('count').textContent = Number.isFinite(t) && t > 0 ? Math.floor(t / 86400000) + ' өдөр · ' + Math.floor(t / 3600000) % 24 + ' цаг · ' + Math.floor(t / 60000) % 60 + ' минут үлдлээ' : 'Дурсамж бүтээх мөч ✦'; }
+      setInterval(tick, 30000);
+      function burst() { if (!data.confetti || matchMedia('(prefers-reduced-motion: reduce)').matches)
+          return; for (let i = 0; i < 60; i++) {
+          const p = document.createElement('i');
+          p.className = 'confetti';
+          p.style.cssText = 'left:' + Math.random() * 100 + '%;background:' + ['#ecc65f', data.accent, '#efa2c3', '#7fc9b7'][i % 4] + ';--dx:' + (Math.random() * 200 - 100) + 'px;animation-duration:' + (2 + Math.random() * 3) + 's;animation-delay:' + Math.random() * .4 + 's;border-radius:' + (i % 2 ? '50%' : '2px');
+          document.body.append(p);
+          setTimeout(() => p.remove(), 6000);
+      } }
+      function showCard() { $('intro').style.display = 'none'; $('card').classList.add('visible'); }
+      $('envelope').onclick = () => { if (opening)
+          return; opening = true; $('intro').classList.add('open'); burst(); setTimeout(() => { $('intro').classList.add('leaving'); setTimeout(showCard, 350); }, 950); };
+      $('replay').onclick = () => { opening = false; $('card').classList.remove('visible'); $('intro').style.display = 'block'; $('intro').classList.remove('open', 'leaving'); };
+      function panel(show) { $('panel').classList.toggle('show', show); $('overlay').classList.toggle('show', show); $('panel').inert = !show; document.body.style.overflow = show ? 'hidden' : ''; if (show) {
+          keys.forEach(k => $('form').elements[k].value = data[k]);
+          $('fConfetti').checked = data.confetti;
+          $('close').focus();
+      }
+      else
+          $('edit').focus(); }
+      $('edit').onclick = () => panel(true);
+      $('close').onclick = $('overlay').onclick = () => panel(false);
+      document.addEventListener('keydown', e => { if (e.key === 'Escape')
+          panel(false); if (e.key === 'Tab' && $('panel').classList.contains('show')) {
+          const f = [...$('panel').querySelectorAll('button,input,textarea,select')];
+          if (e.shiftKey && document.activeElement === f[0]) {
+              e.preventDefault();
+              f.at(-1).focus();
+          }
+          else if (!e.shiftKey && document.activeElement === f.at(-1)) {
+              e.preventDefault();
+              f[0].focus();
+          }
+      } });
+      function collect() { keys.forEach(k => data[k] = $('form').elements[k].value); data.confetti = $('fConfetti').checked; render(); try {
+          localStorage.setItem(storage, JSON.stringify(data));
+      }
+      catch {
+          toast('Зураг том тул HTML-ээ татаад хадгалаарай');
+      } }
+      $('form').onsubmit = e => { e.preventDefault(); collect(); panel(false); showCard(); burst(); toast('Урилга хадгалагдлаа'); };
+      document.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { data.accent = b.dataset.a; data.bg = b.dataset.b; $('fAccent').value = data.accent; render(); });
+      $('fAccent').oninput = e => { data.accent = e.target.value; render(); };
+      $('upload').onchange = e => { const f = e.target.files[0]; if (!f)
+          return; if (!f.type.startsWith('image/'))
+          return toast('Зураг сонгоорой'); if (f.size > 8 * 1024 * 1024)
+          return toast('8 MB-аас бага зураг сонгоорой'); const r = new FileReader; r.onload = () => { data.photo = r.result; render(); toast('Зураг нэмэгдлээ'); }; r.readAsDataURL(f); };
+      $('remove').onclick = () => { data.photo = ''; $('upload').value = ''; render(); };
+      function download(blob, name) { const u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1500); }
+      $('download').onclick = () => { if (!$('form').reportValidity())
+          return; collect(); const c = document.documentElement.cloneNode(true); c.setAttribute('data-exported', 'true'); c.querySelector('#config').textContent = JSON.stringify(data).replace(/</g, '\\u003c'); c.querySelector('#intro').removeAttribute('style'); c.querySelector('#intro').className = 'intro'; c.querySelector('#envelope').classList.remove('depart'); c.querySelector('#card').className = 'card'; c.querySelector('#panel').classList.remove('show'); c.querySelector('#panel').setAttribute('inert', ''); c.querySelector('#overlay').classList.remove('show'); c.querySelector('body').style.overflow = ''; c.querySelectorAll('.confetti').forEach(e => e.remove()); c.querySelector('#toast').classList.remove('show'); download(new Blob(['<!doctype html>\n' + c.outerHTML], { type: 'text/html;charset=utf-8' }), 'minii-urilga.html'); toast('Бэлэн урилга татагдлаа'); };
+      function esc(s) { return String(s).replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;'); }
+      $('calendar').onclick = () => { const s = new Date(data.date + 'T' + data.time); if (isNaN(s))
+          return; const stamp = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Little Moments//MN', 'BEGIN:VEVENT', 'UID:' + Date.now() + '@littlemoments.local', 'DTSTAMP:' + stamp(new Date), 'DTSTART:' + stamp(s), 'DTEND:' + stamp(new Date(+s + 7200000)), 'SUMMARY:' + esc(data.title), 'LOCATION:' + esc(data.place + ' ' + data.address), 'DESCRIPTION:' + esc(data.message), 'END:VEVENT', 'END:VCALENDAR']; download(new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' }), 'urilga.ics'); };
+      render();
+    </script>
+    <script>
+      // Кино үдшийн тохиргоо, хөгжим, хөшиг болон эффект
+      const extraKeys = ['font', 'effect', 'density', 'speed', 'radius', 'movie', 'dress', 'snack', 'volume'];
+      const form = $('form');
+      const moviebox = document.createElement('div');
+      moviebox.className = 'moviebox';
+      moviebox.innerHTML = '<small>ОНЦЛОХ КИНО</small><h3 id="movieName"></h3><p id="dressText"></p><p id="snackText"></p>';
+      $('photo').after(moviebox);
+      const rsvp = document.createElement('button');
+      rsvp.className = 'rsvp';
+      rsvp.id = 'rsvp';
+      rsvp.textContent = 'Би очно! ✦';
+      $('calendar').before(rsvp);
+      const ack = document.createElement('p');
+      ack.className = 'ack';
+      ack.id = 'ack';
+      rsvp.after(ack);
+      rsvp.onclick = () => { ack.textContent = 'Таны сонголтыг энэ төхөөрөмж дээр тэмдэглэлээ. Уригчдаа өөрөө мэдэгдээрэй.'; burst(); };
+      const more = document.createElement('div');
+      more.id = 'extraControls';
+      more.innerHTML = `<div class="sectionTitle">КИНО ҮДШИЙН ТУХАЙ</div><label>Киноны нэр<input name="movie"></label><label>Хувцаслалт<input name="dress"></label><label>Зууш, амттан<input name="snack"></label><div class="sectionTitle">ХЭВ МАЯГ</div><label>Бэлэн загвар</label><div class="preset"><button type="button" data-preset="gold">Алтан тасалбар</button><button type="button" data-preset="neon">Неон үдэш</button><button type="button" data-preset="rose">Ягаан кино</button></div><label>Дэвсгэр өнгө<input type="color" id="bgColor"></label><label>Гарчгийн фонт<select name="font"><option value="modern">Орчин үеийн</option><option value="serif">Сонгодог</option><option value="mono">Кино титр</option></select></label><label>Картын булан<input type="range" name="radius" min="0" max="50"></label><div class="sectionTitle">АНИМАЦ БА ЭФФЕКТ</div><label>Нээх үеийн эффект<select name="effect"><option value="popcorn">Попкорн 🍿</option><option value="stars">Одод ✦</option><option value="confetti">Өнгөт цаас</option><option value="none">Эффектгүй</option></select></label><label>Эффектийн тоо<input type="range" name="density" min="10" max="100"></label><label>Нээгдэх хурд<select name="speed"><option value="slow">Удаан</option><option value="normal">Дунд</option><option value="fast">Хурдан</option></select></label><label class="toggleRow">Тайзны гэрэл<input type="checkbox" id="lights"></label><label class="toggleRow">Хугацааны тоолуур<input type="checkbox" id="countdownToggle"></label><label class="toggleRow">Нээхэд аялгуу дуугарах<input type="checkbox" id="soundToggle"></label><div class="sectionTitle">ӨӨРИЙН ХӨГЖИМ</div><label>Аудио файл<input type="file" id="audioUpload" accept="audio/*"></label><label>Дууны хэмжээ<input type="range" name="volume" min="0" max="100"></label><button class="link" type="button" id="removeMusic">Хөгжим арилгах</button><div class="sectionTitle">ХАДГАЛАХ</div><button type="button" class="link" id="resetAll">Анхны загварт буцаах</button><button type="button" class="link" id="printCard">Хэвлэх / PDF</button>`;
+      form.querySelector('button[type=submit]').before(more);
+      const originalRender = render;
+      render = function () { originalRender(); document.documentElement.style.setProperty('--heading', { modern: "'Segoe UI',sans-serif", serif: "Georgia,serif", mono: "'Courier New',monospace" }[data.font] || "'Segoe UI',sans-serif"); document.documentElement.style.setProperty('--round', (data.radius || 28) + 'px'); document.body.classList.toggle('no-lights', data.lights === false); $('count').hidden = data.countdown === false; $('movieName').textContent = data.movie || ''; $('dressText').textContent = '✦ Хувцаслалт: ' + (data.dress || ''); $('snackText').textContent = '🍿 Зууш: ' + (data.snack || ''); if (audio)
+          audio.volume = Number(data.volume || 35) / 100; };
+      let audio = null;
+      function stopAudio() { if (audio) {
+          audio.pause();
+          audio = null;
+      } $('musicButton').textContent = '♫ Дуу асаах'; }
+      function chime() { if (!data.sound)
+          return; try {
+          const ctx = new (window.AudioContext || window.webkitAudioContext);
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0, ctx.currentTime + i * .16); g.gain.linearRampToValueAtTime(.12 * Number(data.volume || 35) / 100, ctx.currentTime + i * .16 + .025); g.gain.exponentialRampToValueAtTime(.001, ctx.currentTime + i * .16 + .6); o.connect(g); g.connect(ctx.destination); o.start(ctx.currentTime + i * .16); o.stop(ctx.currentTime + i * .16 + .7); });
+          setTimeout(() => ctx.close(), 2000);
+      }
+      catch { } }
+      async function playMusic() { if (!data.music) {
+          chime();
+          toast('Өөрийн хөгжим оруулах бол тохиргоог нээгээрэй');
+          return;
+      } if (audio && !audio.paused) {
+          stopAudio();
+          return;
+      } audio = new Audio(data.music); audio.loop = true; audio.volume = Number(data.volume || 35) / 100; try {
+          await audio.play();
+          $('musicButton').textContent = 'Ⅱ Дуу зогсоох';
+      }
+      catch {
+          toast('Хөгжим тоглуулж чадсангүй');
+      } }
+      $('musicButton').onclick = playMusic;
+      burst = function () { if (!data.confetti || data.effect === 'none' || matchMedia('(prefers-reduced-motion: reduce)').matches)
+          return; for (let i = 0; i < Number(data.density || 35); i++) {
+          const p = document.createElement('i');
+          p.className = 'confetti';
+          p.textContent = data.effect === 'popcorn' ? ['🍿', '🍿', '✦'][i % 3] : data.effect === 'stars' ? '✦' : '▪';
+          p.style.cssText = 'left:' + Math.random() * 100 + '%;color:' + ['#ffc56e', data.accent, '#e9ceff', '#8de4da'][i % 4] + ';--dx:' + (Math.random() * 260 - 130) + 'px;animation-duration:' + (2 + Math.random() * 3) + 's;animation-delay:' + Math.random() * .8 + 's';
+          document.body.append(p);
+          setTimeout(() => p.remove(), 6500);
+      } };
+      const oldPanel = panel;
+      panel = function (show) { oldPanel(show); if (show) {
+          extraKeys.forEach(k => form.elements[k].value = data[k] ?? '');
+          $('bgColor').value = data.bg;
+          $('lights').checked = data.lights !== false;
+          $('countdownToggle').checked = data.countdown !== false;
+          $('soundToggle').checked = data.sound !== false;
+      } };
+      const oldCollect = collect;
+      collect = function () { extraKeys.forEach(k => data[k] = form.elements[k].value); data.bg = $('bgColor').value; data.lights = $('lights').checked; data.countdown = $('countdownToggle').checked; data.sound = $('soundToggle').checked; oldCollect(); };
+      extraKeys.forEach(k => form.elements[k].addEventListener('input', () => { data[k] = form.elements[k].value; render(); }));
+      $('bgColor').oninput = e => { data.bg = e.target.value; render(); };
+      ['lights', 'countdownToggle', 'soundToggle'].forEach((id, i) => $(id).onchange = e => { data[['lights', 'countdown', 'sound'][i]] = e.target.checked; render(); });
+      document.querySelectorAll('[data-preset]').forEach(b => b.onclick = () => { const p = { gold: ['#ffbd69', '#251d38'], neon: ['#7de8d4', '#101e29'], rose: ['#ff8fae', '#331b35'] }[b.dataset.preset]; data.accent = p[0]; data.bg = p[1]; $('fAccent').value = p[0]; $('bgColor').value = p[1]; render(); });
+      $('audioUpload').onchange = e => { const f = e.target.files[0]; if (!f)
+          return; if (!f.type.startsWith('audio/'))
+          return toast('Аудио файл сонгоорой'); if (f.size > 12 * 1024 * 1024)
+          return toast('12 MB-аас бага файл сонгоорой'); const r = new FileReader; r.onload = () => { stopAudio(); data.music = r.result; toast('Хөгжим нэмэгдлээ'); }; r.readAsDataURL(f); };
+      $('removeMusic').onclick = () => { stopAudio(); data.music = ''; $('audioUpload').value = ''; toast('Хөгжим арилгалаа'); };
+      let cinemaTimer;
+      function openCinema() { if (opening)
+          return; opening = true; chime(); if (data.music)
+          playMusic(); const c = $('curtains'); c.className = 'curtains run'; const t = { slow: 1600, normal: 950, fast: 450 }[data.speed] || 950; document.querySelectorAll('.curtain').forEach(x => x.style.transitionDuration = t + 'ms'); cinemaTimer = setTimeout(() => { showCard(); c.classList.add('part'); burst(); setTimeout(() => { c.className = 'curtains'; }, t + 100); }, 220); }
+      $('envelope').onclick = openCinema;
+      $('replay').onclick = () => { clearTimeout(cinemaTimer); opening = false; $('curtains').className = 'curtains'; $('card').classList.remove('visible'); $('intro').style.display = 'block'; $('intro').classList.remove('open', 'leaving'); $('ack').textContent = ''; };
+      for (let i = 0; i < 35; i++) {
+          const p = document.createElement('span');
+          p.className = 'star';
+          p.textContent = '✦';
+          p.style.cssText = 'left:' + Math.random() * 100 + '%;top:' + Math.random() * 100 + '%;font-size:' + (6 + Math.random() * 10) + 'px;animation-delay:-' + Math.random() * 4 + 's';
+          $('scene').append(p);
+      }
+      $('resetAll').onclick = () => { stopAudio(); data = JSON.parse($('config').textContent); try {
+          localStorage.removeItem(storage);
+      }
+      catch { } render(); panel(true); toast('Анхны загварыг сэргээв'); };
+      $('printCard').onclick = () => { collect(); showCard(); panel(false); window.print(); };
+      $('download').onclick = () => { if (!form.reportValidity())
+          return; collect(); const c = document.documentElement.cloneNode(true); c.setAttribute('data-exported', 'true'); c.querySelector('#config').textContent = JSON.stringify(data).replace(/</g, '\u003c'); c.querySelector('#intro').removeAttribute('style'); c.querySelector('#intro').className = 'intro'; c.querySelector('#envelope').classList.remove('depart'); c.querySelector('#card').className = 'card'; c.querySelector('#panel').classList.remove('show'); c.querySelector('#panel').setAttribute('inert', ''); c.querySelector('#overlay').classList.remove('show'); c.querySelector('#curtains').className = 'curtains'; c.querySelector('#scene').querySelectorAll('.star').forEach(x => x.remove()); c.querySelector('#extraControls').remove(); c.querySelector('.moviebox').remove(); c.querySelector('#rsvp').remove(); c.querySelector('#ack').remove(); c.querySelector('body').style.overflow = ''; c.querySelectorAll('.confetti').forEach(x => x.remove()); c.querySelector('#toast').classList.remove('show'); c.querySelector('#musicButton').textContent = '♫ Дуу асаах'; download(new Blob(['<!doctype html>\n' + c.outerHTML], { type: 'text/html;charset=utf-8' }), 'kino-udshiin-urilga.html'); toast('Таны зураг, хөгжимтэй урилга татагдлаа'); };
+      render();
+    </script>
+    <script>
+      // Хэсэг нэмэх, устгах, байрлал солих, тохиргоо хадгалах
+      // Section editor: content is rendered as text, never as user-provided HTML.
+      const builtinDefs = [
+          ['badge', 'Тэмдэг', ['badge']], ['title', 'Гарчиг', ['title']], ['guest', 'Зочны нэр', ['guest']],
+          ['message', 'Урилгын бичвэр', ['message']], ['photo', 'Үндсэн зураг', ['photo']],
+          ['movie', 'Кино, хувцаслалт, зууш', ['moviebox']], ['details', 'Огноо ба цаг', ['details']],
+          ['place', 'Байршил', ['place', 'address']], ['count', 'Хугацааны тоолуур', ['count']],
+          ['sender', 'Уригчийн нэр', ['sender']], ['calendar', 'Календарийн товч', ['calendar']],
+          ['rsvp', 'Ирэхээ тэмдэглэх', ['rsvp', 'ack']]
+      ];
+      const initialOrder = builtinDefs.map(x => x[0]);
+      function ensureBuilder() {
+          if (!Array.isArray(data.blocks))
+              data.blocks = [];
+          if (!Array.isArray(data.blockOrder))
+              data.blockOrder = [...initialOrder];
+          if (!data.hiddenBlocks || typeof data.hiddenBlocks !== 'object')
+              data.hiddenBlocks = {};
+          data.cardWidth ??= '590';
+          data.textSize ??= '16';
+          data.space ??= 'normal';
+          data.align ??= 'center';
+          data.photoShape ??= 'rounded';
+          data.buttonLabel ??= 'Календарьт нэмэх';
+          data.rsvpLabel ??= 'Би очно! ✦';
+          data.introTitle ??= 'Өнөө орой гол дүр нь Та.';
+          data.introHint ??= 'Тасалбараа дарж кино үдэшдээ нэвтрээрэй';
+          data.topLabel ??= 'MOONLIGHT CINEMA ✦';
+          data.labelTop ??= 'ТАСАЛБАР · НЭГ ОРОЙН ЭРХ';
+          data.textColor ??= '#f7efff';
+          data.cardColor ??= '#20192d';
+          data.showIntro ??= true;
+          data.showBrand ??= true;
+          data.allowGuestEdit ??= true;
+          const valid = new Set([...initialOrder, ...data.blocks.map(b => b.id)]);
+          data.blockOrder = [...new Set([...data.blockOrder.filter(x => valid.has(x)), ...valid])];
+      }
+      ensureBuilder();
+      const blockHost = document.createElement('div');
+      blockHost.id = 'blockHost';
+      $('card').querySelector('.eyebrow').id = 'cardEyebrow';
+      const groupNodes = {};
+      for (const [id, label, ids] of builtinDefs) {
+          const group = document.createElement('section');
+          group.className = 'contentBlock';
+          group.dataset.block = id;
+          ids.forEach(key => { const el = $(key) || $('card').querySelector('.' + key); if (el)
+              group.append(el); });
+          groupNodes[id] = group;
+          blockHost.append(group);
+      }
+      $('card').querySelector('.rule')?.remove();
+      $('cardEyebrow').after(blockHost);
+      const builderControls = document.createElement('div');
+      builderControls.id = 'builderControls';
+      builderControls.innerHTML = `
+      <div class="sectionTitle">ХЭСГҮҮДЭЭ УДИРДАХ</div>
+      <p>Нүдний товчоор нууж, ↑ ↓ товчоор байрлалыг солино. Өөрийн нэмсэн хэсгийг давхарлаж эсвэл устгаж болно.</p>
+      <div class="blockTools"><button type="button" id="undoBlock">↶ Буцаах</button><button type="button" id="redoBlock">↷ Дахих</button><button type="button" id="restoreBlocks">Бүгдийг харуулах</button></div>
+      <div id="blockList"></div>
+      <label for="newBlockType">Шинээр нэмэх хэсэг</label><div class="addBlockRow"><select id="newBlockType"><option value="text">📝 Текст</option><option value="note">✦ Онцлох тайлбар</option><option value="image">🖼 Нэмэлт зураг</option><option value="schedule">◷ Хөтөлбөр</option><option value="link">🔗 Холбоос товч</option><option value="divider">― Тусгаарлагч</option></select><button type="button" id="addBlock">＋ Нэмэх</button></div>
+      <div class="sectionTitle">НАРИЙВЧИЛСАН ЗАГВАР</div>
+      <label>Картын өргөн<input type="range" id="cardWidth" min="340" max="900" step="10"></label>
+      <label>Үсгийн хэмжээ<input type="range" id="textSize" min="14" max="23"></label>
+      <label>Бичвэрийн зэрэгцүүлэлт<select id="textAlign"><option value="center">Төвд</option><option value="left">Зүүн талд</option><option value="right">Баруун талд</option></select></label>
+      <label>Хэсгүүдийн зай<select id="spacing"><option value="compact">Шахуу</option><option value="normal">Энгийн</option><option value="airy">Сийрэг</option></select></label>
+      <div class="row"><label>Картын өнгө<input type="color" id="cardColor"></label><label>Бичвэрийн өнгө<input type="color" id="textColor"></label></div>
+      <label>Зургийн хэлбэр<select id="photoShape"><option value="rounded">Дугуй булан</option><option value="square">Тэгш өнцөгт</option><option value="circle">Дугуй</option></select></label>
+      <details><summary>Эхлэх дэлгэц ба товчнууд</summary>
+      <label>Эхлэх гарчиг<input id="introTitle"></label><label>Тасалбарын доорх бичвэр<input id="introHint"></label><label>Дээд талын нэр<input id="topLabel"></label><label>Картын дээд бичвэр<input id="labelTop"></label>
+      <label>Календарийн товч<input id="buttonLabel"></label><label>Ирэхээ тэмдэглэх товч<input id="rsvpLabel"></label>
+      <label class="toggleRow">Эхлэх анимацтай дэлгэц<input type="checkbox" id="showIntro"></label>
+      <label class="toggleRow">Дээд нэрийг харуулах<input type="checkbox" id="showBrand"></label>
+      <label class="toggleRow">Зочин тохиргоог нээх боломжтой<input type="checkbox" id="allowGuestEdit"></label>
+      <p class="note">Унтраавал татсан урилга дээр засах товч харагдахгүй. Эх хувиа өөртөө хадгалаарай.</p></details>
+      <details><summary>Тохиргоогоо нөөцлөх</summary><button type="button" class="link" id="saveSettings">JSON тохиргоо татах</button><label>Хадгалсан тохиргоо оруулах<input type="file" id="loadSettings" accept="application/json,.json"></label><p class="note">Текст, зураг, хөгжим болон хэсгүүдийн дарааллыг хамтад нь хадгална.</p></details>`;
+      form.querySelector('button[type=submit]').before(builderControls);
+      const historyPast = [], historyFuture = [];
+      function snapshot() { return JSON.stringify(data); }
+      function remember() { historyPast.push(snapshot()); if (historyPast.length > 15)
+          historyPast.shift(); historyFuture.length = 0; }
+      function persistBuilder() { try {
+          localStorage.setItem(storage, JSON.stringify(data));
+      }
+      catch {
+          toast('Тохиргоогоо HTML эсвэл JSON болгон татаарай');
+      } }
+      function changeStructure(fn) { remember(); fn(); ensureBuilder(); render(); listBlocks(); persistBuilder(); }
+      function makeButton(text, action, label) { const b = document.createElement('button'); b.type = 'button'; b.textContent = text; b.title = label; b.setAttribute('aria-label', label); b.onclick = action; return b; }
+      function safeURL(value) { try {
+          const u = new URL(value);
+          return ['https:', 'http:'].includes(u.protocol) ? u.href : '';
+      }
+      catch {
+          return '';
+      } }
+      function buildCustom(b) {
+          const el = document.createElement('section');
+          el.className = 'contentBlock customBlock ' + b.type;
+          el.dataset.block = b.id;
+          if (b.type === 'divider') {
+              const hr = document.createElement('hr');
+              el.append(hr);
+              return el;
+          }
+          if (b.title) {
+              const h = document.createElement('h3');
+              h.textContent = b.title;
+              el.append(h);
+          }
+          if (b.type === 'image') {
+              if (typeof b.image === 'string' && /^data:image\/(png|jpeg|webp|gif|avif);base64,/.test(b.image)) {
+                  const img = document.createElement('img');
+                  img.src = b.image;
+                  img.alt = b.text || b.title || 'Урилгын нэмэлт зураг';
+                  el.append(img);
+              }
+              else {
+                  const empty = document.createElement('p');
+                  empty.className = 'emptyPhoto';
+                  empty.textContent = '🖼 Энэ хэсэгт зураг нэмээрэй';
+                  el.append(empty);
+              }
+          }
+          else if (b.type === 'link') {
+              const a = document.createElement('a');
+              a.textContent = b.text || 'Холбоос нээх';
+              a.className = 'customLink';
+              const url = safeURL(b.url);
+              if (url) {
+                  a.href = url;
+                  a.target = '_blank';
+                  a.rel = 'noopener noreferrer';
+              }
+              else {
+                  a.setAttribute('aria-disabled', 'true');
+              }
+              el.append(a);
+          }
+          else if (b.type === 'schedule') {
+              const ul = document.createElement('ul');
+              String(b.text || '').split('\n').filter(Boolean).forEach(line => { const li = document.createElement('li'); li.textContent = line; ul.append(li); });
+              el.append(ul);
+          }
+          else {
+              const p = document.createElement('p');
+              p.textContent = b.text || '';
+              el.append(p);
+          }
+          return el;
+      }
+      const priorBuilderRender = render;
+      render = function () {
+          ensureBuilder();
+          priorBuilderRender();
+          blockHost.replaceChildren();
+          for (const id of data.blockOrder) {
+              const block = data.blocks.find(b => b.id === id);
+              const el = groupNodes[id] || (block && buildCustom(block));
+              if (!el)
+                  continue;
+              el.hidden = !!data.hiddenBlocks[id] || (id === 'photo' && !data.photo) || (id === 'count' && data.countdown === false);
+              blockHost.append(el);
+          }
+          $('card').style.maxWidth = data.cardWidth + 'px';
+          $('card').style.width = '100%';
+          $('card').style.fontSize = data.textSize + 'px';
+          $('card').style.textAlign = data.align;
+          $('card').style.background = data.cardColor;
+          $('card').style.color = data.textColor;
+          $('card').dataset.spacing = data.space;
+          $('card').dataset.photoShape = data.photoShape;
+          $('intro').querySelector('h1').textContent = data.introTitle;
+          $('intro').querySelector('.tap').textContent = data.introHint;
+          document.querySelector('.brand').textContent = data.topLabel;
+          document.querySelector('.brand').hidden = !data.showBrand;
+          $('cardEyebrow').textContent = data.labelTop;
+          $('calendar').textContent = data.buttonLabel;
+          $('rsvp').textContent = data.rsvpLabel;
+          $('undoBlock').disabled = !historyPast.length;
+          $('redoBlock').disabled = !historyFuture.length;
+      };
+      function inputFor(container, label, value, onInput, multiline = false) { const l = document.createElement('label'); l.textContent = label; const i = document.createElement(multiline ? 'textarea' : 'input'); i.value = value || ''; i.addEventListener('change', () => { remember(); onInput(i.value); render(); persistBuilder(); }); l.append(i); container.append(l); return i; }
+      function listBlocks() {
+          const host = $('blockList');
+          host.replaceChildren();
+          data.blockOrder.forEach((id, index) => {
+              const def = builtinDefs.find(b => b[0] === id), b = data.blocks.find(b => b.id === id);
+              if (!def && !b)
+                  return;
+              const item = document.createElement('div');
+              item.className = 'blockItem';
+              const row = document.createElement('div');
+              row.className = 'blockHeader';
+              const label = document.createElement('span');
+              label.textContent = def ? def[1] : (b.title || ({ text: 'Текст', note: 'Онцлох тайлбар', image: 'Нэмэлт зураг', schedule: 'Хөтөлбөр', link: 'Холбоос', divider: 'Тусгаарлагч' }[b.type]));
+              row.append(label);
+              const buttons = document.createElement('div');
+              buttons.className = 'blockActions';
+              buttons.append(makeButton(data.hiddenBlocks[id] ? '○' : '●', () => changeStructure(() => data.hiddenBlocks[id] = !data.hiddenBlocks[id]), data.hiddenBlocks[id] ? 'Харуулах' : 'Нуух'));
+              const up = makeButton('↑', () => changeStructure(() => [data.blockOrder[index - 1], data.blockOrder[index]] = [id, data.blockOrder[index - 1]]), 'Дээш зөөх');
+              up.disabled = index === 0;
+              const down = makeButton('↓', () => changeStructure(() => [data.blockOrder[index + 1], data.blockOrder[index]] = [id, data.blockOrder[index + 1]]), 'Доош зөөх');
+              down.disabled = index === data.blockOrder.length - 1;
+              buttons.append(up, down);
+              if (b) {
+                  buttons.append(makeButton('⧉', () => changeStructure(() => { const clone = structuredClone(b); clone.id = 'c' + Date.now() + Math.random().toString(36).slice(2, 6); data.blocks.push(clone); data.blockOrder.splice(index + 1, 0, clone.id); }), 'Давхарлах'));
+                  buttons.append(makeButton('×', () => changeStructure(() => { data.blocks = data.blocks.filter(x => x.id !== id); data.blockOrder = data.blockOrder.filter(x => x !== id); delete data.hiddenBlocks[id]; }), 'Хэсэг устгах'));
+              }
+              row.append(buttons);
+              item.append(row);
+              if (b && b.type !== 'divider') {
+                  const d = document.createElement('details');
+                  d.open = !b.title;
+                  const sum = document.createElement('summary');
+                  sum.textContent = 'Агуулга засах';
+                  d.append(sum);
+                  inputFor(d, 'Хэсгийн гарчиг', b.title, v => { b.title = v; listBlocks(); });
+                  if (b.type !== 'image')
+                      inputFor(d, b.type === 'schedule' ? 'Мөр бүрт нэг үйл ажиллагаа' : 'Бичвэр / товчны нэр', b.text, v => b.text = v, true);
+                  if (b.type === 'link')
+                      inputFor(d, 'https:// холбоос', b.url, v => b.url = v);
+                  if (b.type === 'image') {
+                      const l = document.createElement('label');
+                      l.textContent = 'Зураг сонгох';
+                      const f = document.createElement('input');
+                      f.type = 'file';
+                      f.accept = 'image/png,image/jpeg,image/webp,image/gif,image/avif';
+                      l.append(f);
+                      d.append(l);
+                      f.onchange = () => { const file = f.files[0]; if (!file)
+                          return; if (!/^image\/(png|jpeg|webp|gif|avif)$/.test(file.type))
+                          return toast('PNG, JPG, WebP зураг сонгоорой'); if (file.size > 8 * 1024 * 1024)
+                          return toast('8 MB-аас бага зураг сонгоорой'); const reader = new FileReader(); reader.onload = () => { remember(); b.image = reader.result; render(); persistBuilder(); toast('Нэмэлт зураг хадгалагдлаа'); }; reader.readAsDataURL(file); };
+                      inputFor(d, 'Зургийн тайлбар', b.text, v => b.text = v);
+                      d.append(makeButton('Зургийг арилгах', () => { remember(); b.image = ''; render(); persistBuilder(); }, 'Зургийг арилгах'));
+                  }
+                  item.append(d);
+              }
+              host.append(item);
+          });
+      }
+      $('addBlock').onclick = () => {
+          const type = $('newBlockType').value;
+          changeStructure(() => { const b = { id: 'c' + Date.now() + Math.random().toString(36).slice(2, 5), type, title: { text: 'Нэмэлт мэдээлэл', note: 'Сануулах зүйл', image: 'Бидний дурсамж', schedule: 'Үдшийн хөтөлбөр', link: 'Дэлгэрэнгүй', divider: '' }[type], text: type === 'schedule' ? '18:00 — Зочдоо угтах\n18:30 — Кино эхлэх\n20:30 — Амттан, ярилцлага' : type === 'link' ? 'Байршил харах' : 'Бичвэрээ энд оруулаарай.', url: '', image: '' }; data.blocks.push(b); const i = data.blockOrder.indexOf('sender'); data.blockOrder.splice(i < 0 ? data.blockOrder.length : i, 0, b.id); });
+          toast('Шинэ хэсэг нэмэгдлээ');
+      };
+      $('undoBlock').onclick = () => { if (!historyPast.length)
+          return; historyFuture.push(snapshot()); data = JSON.parse(historyPast.pop()); render(); listBlocks(); syncBuilder(); persistBuilder(); };
+      $('redoBlock').onclick = () => { if (!historyFuture.length)
+          return; historyPast.push(snapshot()); data = JSON.parse(historyFuture.pop()); render(); listBlocks(); syncBuilder(); persistBuilder(); };
+      $('restoreBlocks').onclick = () => changeStructure(() => data.hiddenBlocks = {});
+      const bindings = { cardWidth: 'cardWidth', textSize: 'textSize', textAlign: 'align', spacing: 'space', cardColor: 'cardColor', textColor: 'textColor', photoShape: 'photoShape', introTitle: 'introTitle', introHint: 'introHint', topLabel: 'topLabel', labelTop: 'labelTop', buttonLabel: 'buttonLabel', rsvpLabel: 'rsvpLabel', showIntro: 'showIntro', showBrand: 'showBrand', allowGuestEdit: 'allowGuestEdit' };
+      function syncBuilder() { ensureBuilder(); for (const [id, k] of Object.entries(bindings)) {
+          const el = $(id);
+          if (el.type === 'checkbox')
+              el.checked = data[k];
+          else
+              el.value = data[k];
+      } }
+      for (const [id, k] of Object.entries(bindings)) {
+          const el = $(id);
+          el.onchange = () => { remember(); data[k] = el.type === 'checkbox' ? el.checked : el.value; render(); persistBuilder(); };
+      }
+      const previousPanel = panel;
+      panel = function (show) { previousPanel(show); if (show) {
+          syncBuilder();
+          listBlocks();
+      } };
+      const previousCollect = collect;
+      collect = function () { for (const [id, k] of Object.entries(bindings)) {
+          const el = $(id);
+          data[k] = el.type === 'checkbox' ? el.checked : el.value;
+      } previousCollect(); };
+      $('saveSettings').onclick = () => { if (!form.reportValidity())
+          return; collect(); download(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }), 'urilga-settings.json'); toast('Тохиргоо хадгалагдлаа'); };
+      function cleanImported(value) {
+          if (!value || typeof value !== 'object' || Array.isArray(value) || typeof value.title !== 'string')
+              throw Error('Формат тохирохгүй');
+          const base = JSON.parse($('config').textContent);
+          const result = { ...base };
+          for (const k of ['title', 'guest', 'message', 'date', 'time', 'place', 'address', 'sender', 'emoji', 'font', 'effect', 'density', 'speed', 'radius', 'movie', 'dress', 'snack', 'volume', 'cardWidth', 'textSize', 'space', 'align', 'photoShape', 'buttonLabel', 'rsvpLabel', 'introTitle', 'introHint', 'topLabel', 'labelTop'])
+              if (typeof value[k] === 'string')
+                  result[k] = value[k].slice(0, 10000);
+          for (const k of ['accent', 'bg', 'cardColor', 'textColor'])
+              if (/^#[0-9a-f]{6}$/i.test(value[k]))
+                  result[k] = value[k];
+          for (const k of ['confetti', 'countdown', 'lights', 'sound', 'showIntro', 'showBrand', 'allowGuestEdit'])
+              if (typeof value[k] === 'boolean')
+                  result[k] = value[k];
+          if (typeof value.photo === 'string' && /^data:image\/(png|jpeg|webp|gif|avif);base64,/.test(value.photo))
+              result.photo = value.photo;
+          if (typeof value.music === 'string' && /^data:audio\/[a-z0-9.+-]+;base64,/i.test(value.music))
+              result.music = value.music;
+          const types = new Set(['text', 'note', 'image', 'schedule', 'link', 'divider']);
+          result.blocks = Array.isArray(value.blocks) ? value.blocks.slice(0, 50).filter(b => b && types.has(b.type) && /^c[a-z0-9]+$/i.test(b.id)).map(b => ({ id: b.id, type: b.type, title: String(b.title || '').slice(0, 500), text: String(b.text || '').slice(0, 10000), url: safeURL(b.url), image: typeof b.image === 'string' && /^data:image\/(png|jpeg|webp|gif|avif);base64,/.test(b.image) ? b.image : '' })) : [];
+          result.blockOrder = Array.isArray(value.blockOrder) ? value.blockOrder.filter(x => typeof x === 'string') : initialOrder;
+          result.hiddenBlocks = {};
+          if (value.hiddenBlocks && typeof value.hiddenBlocks === 'object')
+              for (const k of [...initialOrder, ...result.blocks.map(b => b.id)])
+                  result.hiddenBlocks[k] = value.hiddenBlocks[k] === true;
+          return result;
+      }
+      $('loadSettings').onchange = async (e) => { const f = e.target.files[0]; if (!f)
+          return; if (f.size > 35 * 1024 * 1024)
+          return toast('Тохиргооны файл хэт том байна'); try {
+          const imported = cleanImported(JSON.parse(await f.text()));
+          remember();
+          stopAudio();
+          data = imported;
+          ensureBuilder();
+          render();
+          panel(true);
+          persistBuilder();
+          toast('Тохиргоо орлоо');
+      }
+      catch {
+          toast('Урилгын JSON тохиргооны файл сонгоорой');
+      } e.target.value = ''; };
+      const oldReset = $('resetAll').onclick;
+      $('resetAll').onclick = () => { remember(); oldReset(); ensureBuilder(); render(); panel(true); };
+      $('download').onclick = () => {
+          if (!form.reportValidity())
+              return;
+          collect();
+          const c = document.documentElement.cloneNode(true);
+          c.setAttribute('data-exported', 'true');
+          c.querySelector('#config').textContent = JSON.stringify(data).replace(/</g, '\\u003c');
+          // Restore the static scaffold; scripts recreate editor and optional sections on opening.
+          const host = c.querySelector('#blockHost');
+          if (host) {
+              const nodes = [];
+              host.querySelectorAll(':scope > .contentBlock').forEach(el => { if (!el.classList.contains('customBlock'))
+                  nodes.push(...el.childNodes); });
+              host.replaceWith(...nodes);
+          }
+          c.querySelector('#cardEyebrow')?.removeAttribute('id');
+          ['#extraControls', '#builderControls', '#threeControls', '#threeScene', '#introPoster', '.moviebox', '#rsvp', '#ack'].forEach(sel => c.querySelector(sel)?.remove());
+          c.querySelector('#intro').removeAttribute('style');
+          c.querySelector('#intro').className = 'intro';
+          c.querySelector('#envelope').classList.remove('depart');
+          c.querySelector('#card').className = 'card';
+          c.querySelector('#panel').classList.remove('show');
+          c.querySelector('#panel').setAttribute('inert', '');
+          c.querySelector('#overlay').classList.remove('show');
+          c.querySelector('#curtains').className = 'curtains';
+          c.querySelector('#scene').querySelectorAll('.star').forEach(x => x.remove());
+          c.querySelector('body').style.overflow = '';
+          c.querySelectorAll('.confetti').forEach(x => x.remove());
+          c.querySelector('#toast').classList.remove('show');
+          c.querySelector('#musicButton').textContent = '♫ Дуу асаах';
+          c.querySelector('#edit').hidden = !data.allowGuestEdit;
+          download(new Blob(['<!doctype html>\n' + c.outerHTML], { type: 'text/html;charset=utf-8' }), 'cinema.html');
+          toast('Бүх хэсэг, зураг, хөгжимтэй HTML татагдлаа');
+      };
+      render();
+      syncBuilder();
+      listBlocks();
+      if (document.documentElement.hasAttribute('data-exported')) {
+          $('edit').hidden = !data.allowGuestEdit;
+          if (!data.showIntro)
+              showCard();
+      }
+    </script>
+    <script>
+      // Тайзны чимэглэл, хазайлт болон хөдөлгөөн
+      data.depth3d ??= true;
+      data.tilt3d ??= true;
+      data.floatObjects ??= true;
+      data.motionPaused ??= false;
+      data.tiltStrength ??= '14';
+      const threeScene = document.createElement('div');
+      threeScene.className = 'threeScene';
+      threeScene.id = 'threeScene';
+      threeScene.setAttribute('aria-hidden', 'true');
+      threeScene.innerHTML = '<div class="floorGrid"></div><div class="halo"></div><div class="orbit popOrbit"><div class="cup"><div class="cupBody"></div></div></div><div class="orbit clapOrbit"><div class="clapper">MOVIE NIGHT</div></div><div class="orbit filmOrbit"><div class="filmReel"></div></div>';
+      document.body.prepend(threeScene);
+      for (let i = 0; i < 19; i++) {
+          const k = document.createElement('i');
+          k.className = 'kernel';
+          k.style.cssText = '--kx:' + (4 + (i % 6) * 17) + 'px;--ky:' + (-5 + Math.floor(i / 6) * 10) + 'px;--kz:' + (i % 4 * 6) + 'px;--kr:' + (i * 39) + 'deg;--kd:-' + i * .22 + 's';
+          threeScene.querySelector('.cup').append(k);
+      }
+      for (let i = 0; i < 23; i++) {
+          const d = document.createElement('span');
+          d.className = 'depthDust';
+          d.textContent = i % 3 ? '✦' : '·';
+          d.style.cssText = 'left:' + (4 + (i * 37) % 94) + '%;top:' + (8 + (i * 23) % 84) + '%;--ds:' + (7 + i % 5 * 3) + 'px;--dt:' + (4 + i % 5) + 's;--dd:-' + i * .43 + 's';
+          threeScene.append(d);
+      }
+      const poster = document.createElement('div');
+      poster.className = 'introPoster';
+      poster.id = 'introPoster';
+      poster.innerHTML = '<span>КИНО ҮДЭШ</span><b>✦</b><span>ТАНД ЗОРИУЛАВ</span>';
+      $('intro').querySelector('h1').after(poster);
+      const threeControls = document.createElement('div');
+      threeControls.id = 'threeControls';
+      threeControls.innerHTML = '<div class="sectionTitle">ТАЙЗ БА ХӨДӨЛГӨӨН</div><label class="toggleRow">Тайзны чимэглэл харуулах<input type="checkbox" id="depth3d"></label><label class="toggleRow">Хулгана дагаж хазайх<input type="checkbox" id="tilt3d"></label><label>Хазайлтын хэмжээ<input type="range" id="tiltStrength" min="3" max="25"></label><label class="toggleRow">Попкорн, киноны хэрэгслүүд<input type="checkbox" id="floatObjects"></label><label class="toggleRow">Чимэглэлийн хөдөлгөөнийг түр зогсоох<input type="checkbox" id="motionPaused"></label><p class="note">Утас дээр чимэглэлүүд автоматаар жижиг харагдана. Хөдөлгөөн багасгах төхөөрөмжийн тохиргоог дагана.</p>';
+      form.querySelector('button[type=submit]').before(threeControls);
+      const threeKeys = ['depth3d', 'tilt3d', 'floatObjects', 'motionPaused', 'tiltStrength'];
+      function syncThree() { threeKeys.forEach(k => { const e = $(k); if (e.type === 'checkbox')
+          e.checked = data[k] !== false;
+      else
+          e.value = data[k] || '14'; }); $('motionPaused').checked = !!data.motionPaused; }
+      const beforeThreeRender = render;
+      render = function () { beforeThreeRender(); document.body.classList.toggle('three-disabled', data.depth3d === false); document.body.classList.toggle('three-paused', !!data.motionPaused); threeScene.querySelectorAll('.orbit').forEach(e => e.hidden = data.floatObjects === false); };
+      const beforeThreePanel = panel;
+      panel = function (show) { beforeThreePanel(show); if (show)
+          syncThree(); };
+      const beforeThreeCollect = collect;
+      collect = function () { threeKeys.forEach(k => data[k] = $(k).type === 'checkbox' ? $(k).checked : $(k).value); beforeThreeCollect(); };
+      threeKeys.forEach(k => $(k).onchange = () => { remember(); data[k] = $(k).type === 'checkbox' ? $(k).checked : $(k).value; render(); persistBuilder(); });
+      let pointerFrame = 0;
+      document.addEventListener('pointermove', e => { if (!data.tilt3d || data.depth3d === false || data.motionPaused || e.pointerType === 'touch' || matchMedia('(prefers-reduced-motion: reduce)').matches)
+          return; if (pointerFrame)
+          return; pointerFrame = requestAnimationFrame(() => { const strength = Number(data.tiltStrength) || 14; const x = (e.clientX / innerWidth - .5) * 2, y = (e.clientY / innerHeight - .5) * 2; $('envelope').style.setProperty('--ry', (x * strength) + 'deg'); $('envelope').style.setProperty('--rx', (-y * strength) + 'deg'); pointerFrame = 0; }); }, { passive: true });
+      const beforeThreeOpen = openCinema;
+      openCinema = function () { if (opening)
+          return; $('envelope').classList.add('depart'); beforeThreeOpen(); };
+      $('envelope').onclick = () => openCinema();
+      const beforeThreeReplay = $('replay').onclick;
+      $('replay').onclick = () => { $('envelope').classList.remove('depart'); beforeThreeReplay(); };
+      const beforeThreeReset = $('resetAll').onclick;
+      $('resetAll').onclick = () => { beforeThreeReset(); data.depth3d = true; data.tilt3d = true; data.floatObjects = true; data.motionPaused = false; data.tiltStrength = '14'; render(); syncThree(); };
+      const beforeCleanImport = cleanImported;
+      cleanImported = function (v) { const r = beforeCleanImport(v); for (const k of ['depth3d', 'tilt3d', 'floatObjects', 'motionPaused'])
+          if (typeof v[k] === 'boolean')
+              r[k] = v[k]; r.tiltStrength = String(Math.max(3, Math.min(25, Number(v.tiltStrength) || 14))); return r; };
+      render();
+      syncThree();
+    </script>
+  </body>
+</html>
