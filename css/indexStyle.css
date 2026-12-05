@@ -151,6 +151,8 @@ a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 .halloween { background: #1a1a1a; color: #ff8c1a; }
 .christmas { background: #1f5a52; color: #951b0d; }
 .newyear   { background: #0e1526; color: var(--gold); }
+.urilga_3d { background-color: #ff3d9a; }
+.cinema {background-color: gold;}
 
 /* 6. Footer */
 footer {
