@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="mn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Төгсөлтийн үдэшлэгийн урилга</title>
+    <style>
+        :root {
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+            --bg1: #f1ece0;
+            --bg2: #d8d0bd;
+            --cream: #fbf5e3;
+            --paper: #fffaf0;
+            --ink: #2a2418;
+            --muted: #6a5d3e;
+            --green: #1f3a7a;
+            --green2: #0e2249;
+            --gold: #9c7a2c;
+            --line: #d8cba2;
+            --hint: #2f4a3a;
+            --w: min(92vw, 440px);
+            --h: calc(var(--w) * .64);
+            --sans: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+            --serif: Georgia, "Times New Roman", serif;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) {
+                --bg1: #14234f;
+                --bg2: #070d22;
+                --gold: #8a6a22;
+                --hint: #cfe3d4;
+            }
+        }
+
+        :root[data-theme="dark"] {
+            --bg1: #14234f;
+            --bg2: #070d22;
+            --gold: #8a6a22;
+            --hint: #cfe3d4;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-padding-top: env(safe-area-inset-top, 0px);
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: var(--sans);
+            line-height: 1.6;
+            color: var(--ink);
+            background: radial-gradient(circle, rgba(31, 58, 122, .07) 1.5px, transparent 2px) 0 0 / 28px 28px,
+                radial-gradient(ellipse at top, var(--bg1), var(--bg2));
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        .stage {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 22px;
+            padding: 30px 14px;
+        }
+
+        .scene {
+            position: relative;
+            width: var(--w);
+        }
+
+        /* Нүүр: арьсан хавтас (дөрвөн хаалттай), гууль товчтой */
+        .case {
+            --cw: min(88vw, 420px);
+            position: relative;
+            width: var(--cw);
+            height: calc(var(--cw) * .72);
+            margin: 0 auto;
+            perspective: 1400px;
+            filter: drop-shadow(0 20px 26px rgba(0, 0, 0, .45));
+            transition: transform .9s ease, opacity .8s ease;
+        }
+
+        .case.zoom {
+            transform: scale(1.5);
+            opacity: 0;
+        }
+
+        .case>span {
+            position: absolute;
+            display: block;
+        }
+
+        .leather {
+            background-image: radial-gradient(rgba(255, 255, 255, .07) 1px, transparent 1.6px), radial-gradient(rgba(0, 0, 0, .18) 1px, transparent 1.6px);
+            background-size: 7px 7px, 9px 9px;
+            background-position: 0 0, 3px 4px;
+        }
+
+        .c-back {
+            inset: 0;
+            background-color: #0b1a3d;
+            border-radius: 6px;
+            z-index: 0;
+        }
+
+        .c-card {
+            left: 5%;
+            right: 5%;
+            top: 7%;
+            height: 86%;
+            background: linear-gradient(#18306a, #10224f);
+            z-index: 1;
+            border-radius: 3px;
+            overflow: hidden;
+            text-align: center;
+            color: #e8dcb4;
+            font-family: var(--serif);
+            transition: transform .9s ease;
+        }
+
+        .c-card em {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 10%;
+            font-style: normal;
+            letter-spacing: 5px;
+            font-size: 12px;
+        }
+
+        .c-card strong {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 8%;
+            font-size: 30px;
+            letter-spacing: 4px;
+            color: #d9bd72;
+        }
+
+        .c-band {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 34%;
+            height: 32%;
+            background: rgba(214, 219, 230, .82);
+            display: grid;
+            place-items: center;
+        }
+
+        .c-seal {
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
+            background: #fff;
+            display: grid;
+            place-items: center;
+            font-size: 28px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
+            outline: 1px solid #b9a164;
+            outline-offset: -5px;
+        }
+
+        .c-bot,
+        .c-left,
+        .c-right,
+        .c-top {
+            backface-visibility: visible;
+        }
+
+        .c-bot {
+            inset: 0;
+            z-index: 2;
+            background-color: #112456;
+            clip-path: polygon(0 100%, 50% 42%, 100% 100%);
+            transform-origin: bottom center;
+            transition: transform .8s ease;
+        }
+
+        .c-left {
+            inset: 0;
+            z-index: 3;
+            background-color: #14295e;
+            clip-path: polygon(0 0, 58% 50%, 0 100%);
+            transform-origin: left center;
+            transition: transform .9s ease;
+        }
+
+        .c-right {
+            inset: 0;
+            z-index: 4;
+            background-color: #183069;
+            clip-path: polygon(100% 0, 42% 50%, 100% 100%);
+            transform-origin: right center;
+            transition: transform .9s ease;
+        }
+
+        .c-top {
+            left: 0;
+            right: 0;
+            top: 0;
+            height: 72%;
+            z-index: 5;
+            background-color: #1d3a78;
+            clip-path: polygon(0 0, 100% 0, 100% 26%, 50% 100%, 0 26%);
+            transform-origin: top center;
+            transition: transform .8s ease, z-index 0s .4s;
+        }
+
+        .c-to {
+            left: 0;
+            right: 0;
+            top: 10%;
+            z-index: 6;
+            text-align: center;
+            color: #efe3bf;
+            font-family: var(--serif);
+            font-size: 14px;
+            transition: opacity .3s;
+        }
+
+        .c-to b {
+            display: block;
+            font-size: 22px;
+            color: #e6cd86;
+        }
+
+        .c-stud {
+            left: 50%;
+            top: 72%;
+            width: 24px;
+            height: 24px;
+            margin: -12px 0 0 -12px;
+            z-index: 7;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 30%, #fff3c4, #d8b04a 45%, #8a6a22);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, .5);
+            transition: opacity .3s;
+        }
+
+        .case.open-top .c-top {
+            transform: rotateX(180deg);
+            z-index: 0;
+        }
+
+        .case.open-top .c-to,
+        .case.open-top .c-stud {
+            opacity: 0;
+        }
+
+        .case.open-sides .c-card {
+            transform: translateY(-40%);
+            transition: transform 1.1s ease;
+        }
+
+        .hit {
+            position: absolute;
+            inset: 0;
+            z-index: 20;
+            border: 0;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .hint {
+            margin: 18px 0 0;
+            text-align: center;
+            font-size: 14px;
+            color: var(--ink);
+            transition: opacity .4s;
+        }
+
+        .hint.gone {
+            opacity: 0;
+        }
+
+        /* Урилга: гэрчилгээ + тасалбар */
+        .letter {
+            filter: drop-shadow(0 18px 30px rgba(0, 0, 0, .4));
+        }
+
+        .letter[hidden] {
+            display: none;
+        }
+
+        .letter.show {
+            animation: zoomIn .9s ease both;
+        }
+
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(.85);
+            }
+        }
+
+        .cert {
+            background: var(--paper);
+            padding: 12px;
+            border-radius: 10px;
+        }
+
+        .frame {
+            position: relative;
+            border: 2px solid var(--gold);
+            outline: 1px solid var(--line);
+            outline-offset: -8px;
+            padding: 30px 22px 26px;
+            text-align: center;
+        }
+
+        .corner {
+            position: absolute;
+            color: var(--gold);
+            font-size: 20px;
+            line-height: 1;
+            background: var(--paper);
+            padding: 2px;
+        }
+
+        .c1 {
+            top: -12px;
+            left: -12px;
+        }
+
+        .c2 {
+            top: -12px;
+            right: -12px;
+        }
+
+        .c3 {
+            bottom: -12px;
+            left: -12px;
+        }
+
+        .c4 {
+            bottom: -12px;
+            right: -12px;
+        }
+
+        .top {
+            letter-spacing: 3px;
+            font-size: 11px;
+            color: var(--muted);
+            margin: 0;
+        }
+
+        h1 {
+            font-family: var(--serif);
+            font-size: 46px;
+            letter-spacing: 8px;
+            margin: 2px 0 0;
+            color: var(--green);
+            line-height: 1.1;
+        }
+
+        .orn {
+            color: var(--gold);
+            letter-spacing: 8px;
+            margin: 4px 0 10px;
+        }
+
+        .to {
+            font-family: var(--serif);
+            font-size: 18px;
+            margin: 0;
+        }
+
+        .to b {
+            color: var(--green2);
+        }
+
+        .text {
+            color: var(--muted);
+            font-style: italic;
+            margin: 10px 0 0;
+        }
+
+        .grad {
+            margin: 14px 0 0;
+            font-family: var(--serif);
+        }
+
+        .grad b {
+            display: block;
+            font-size: 25px;
+            color: var(--green);
+        }
+
+        .grad span {
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .rows {
+            margin: 20px 0 0;
+            text-align: left;
+        }
+
+        .row {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            margin: 9px 0;
+        }
+
+        .row dt {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--muted);
+            white-space: nowrap;
+        }
+
+        .row i {
+            flex: 1;
+            border-bottom: 1px dotted var(--gold);
+            transform: translateY(-4px);
+        }
+
+        .row dd {
+            margin: 0;
+            font-weight: bold;
+            text-align: right;
+        }
+
+        .hr {
+            height: 1px;
+            background: var(--line);
+            margin: 20px 0;
+        }
+
+        .date {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .date b {
+            font-family: var(--serif);
+            font-size: 54px;
+            line-height: 1;
+            color: var(--gold);
+        }
+
+        .date span {
+            display: block;
+            font-size: 12px;
+            letter-spacing: 2px;
+            color: var(--muted);
+            text-align: left;
+        }
+
+        .date .t {
+            font-size: 22px;
+            font-weight: bold;
+            color: var(--ink);
+            letter-spacing: 0;
+        }
+
+        .cd {
+            margin: 18px 0 0;
+            padding: 10px;
+            border-radius: 8px;
+            background: rgba(31, 58, 122, .1);
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .cd b {
+            color: var(--green);
+            font-family: var(--serif);
+            font-size: 17px;
+        }
+
+        .conf {
+            position: fixed;
+            top: -16px;
+            width: 9px;
+            height: 14px;
+            z-index: 9;
+            pointer-events: none;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(115vh) rotate(720deg);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .case,
+            .c-top,
+            .c-left,
+            .c-right,
+            .c-bot,
+            .c-card,
+            .conf {
+                transition: none;
+                animation: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="stage">
+        <div class="scene" id="scene">
+            <div class="case" id="case">
+                <span class="c-back"></span>
+                <span class="c-card"><em>ТӨГСӨЛТИЙН ҮДЭШЛЭГ</em><span class="c-band"><span
+                            class="c-seal">🎓</span></span><strong>УРИЛГА</strong></span>
+                <span class="c-bot leather"></span>
+                <span class="c-left leather"></span>
+                <span class="c-right leather"></span>
+                <span class="c-top leather"></span>
+                <span class="c-to">Эрхэм <b class="guest">зочин</b> танд</span>
+                <span class="c-stud" aria-hidden="true"></span>
+                <button class="hit" id="open" type="button" aria-label="Хавтсыг нээх"></button>
+            </div>
+            <p class="hint" id="hint">Дугтуйн дээр дарна уу</p>
+            <article class="letter" id="letter" hidden>
+                <div class="cert">
+                    <div class="frame">
+                        <span class="corner c1">❖</span><span class="corner c2">❖</span><span
+                            class="corner c3">❖</span><span class="corner c4">❖</span>
+                        <p class="top">✦ ТӨГСӨЛТИЙН ҮДЭШЛЭГИЙН ✦</p>
+                        <h1>УРИЛГА</h1>
+                        <p class="orn">❦ 🎓 ❦</p>
+                        <p class="to">Эрхэм <b class="guest">зочин</b> танд</p>
+                        <p class="text" id="lead"></p>
+                        <p class="grad"><b id="grad"></b><span id="school"></span></p>
+
+                        <div class="hr"></div>
+                        <div class="date"><b id="day"></b>
+                            <div><span id="month"></span><span class="t" id="time"></span></div>
+                        </div>
+                        <div class="hr"></div>
+
+                        <dl class="rows">
+                            <div class="row">
+                                <dt>Газар</dt><i></i>
+                                <dd id="venue"></dd>
+                            </div>
+
+                        </dl>
+
+                        <p class="cd" id="cd"></p>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </main>
+    <script>
+        // ====== ЭНД ӨӨРИЙН МЭДЭЭЛЛЭЭ ӨӨРЧИЛНӨ ======
+        const CONFIG = {
+            graduate: "Төгсөгчийн нэр",
+            school: "Сургуулийн нэр · 2027 оны төгсөгчид",
+            lead: "Төгсөлтийн баяраа найз нөхөд, ар гэрийнхэнтэйгээ хамт баяртайгаар тэмдэглэе.",
+            date: "2027-06-20",
+            time: "18:00",
+            timezone: "+08:00",
+            venue: "Улаанбаатар, [газрын нэр]",
+
+        };
+        // =========================================
+        const $ = (id) => document.getElementById(id);
+        const gName = new URLSearchParams(location.search).get("name");
+        if (gName) document.querySelectorAll(".guest").forEach(e => e.textContent = gName);
+        const WD = ["Ням", "Даваа", "Мягмар", "Лхагва", "Пүрэв", "Баасан", "Бямба"];
+        const [yy, mm, dd] = CONFIG.date.split("-").map(Number);
+        $("grad").textContent = CONFIG.graduate;
+        $("school").textContent = CONFIG.school;
+        $("lead").textContent = "“" + CONFIG.lead + "”";
+        $("day").textContent = dd;
+        $("month").textContent = mm + "-Р САР, " + yy;
+        $("time").textContent = CONFIG.time + " цагаас";
+        $("venue").textContent = CONFIG.venue;
+
+
+        // Тоолуур
+        const target = new Date(`${CONFIG.date}T${CONFIG.time}:00${CONFIG.timezone}`);
+        const pad = (n) => String(n).padStart(2, "0");
+        let timer;
+        function tick() {
+            const diff = target - Date.now();
+            if (isNaN(diff) || diff <= 0) { clearInterval(timer); $("cd").innerHTML = "<b>Үдэшлэг эхэллээ! 🎉</b>"; return; }
+            const s = Math.floor(diff / 1000);
+            $("cd").innerHTML = `Үдэшлэг болоход <b>${Math.floor(s / 86400)}</b> өдөр <b>${pad(Math.floor((s % 86400) / 3600))}</b> цаг <b>${pad(Math.floor((s % 3600) / 60))}</b> мин <b>${pad(s % 60)}</b> сек`;
+        }
+        tick(); timer = setInterval(tick, 1000);
+
+        // Дугтуй нээх
+        function burst() {
+            const cols = ["#c9a24a", "#1f3a7a", "#ffffff", "#c0392b", "#2c4ea8"];
+            for (let i = 0; i < 70; i++) {
+                const c = document.createElement("div");
+                c.className = "conf";
+                c.style.cssText = `left:${Math.random() * 100}%;background:${cols[i % cols.length]};` +
+                    `animation-duration:${2.5 + Math.random() * 3}s;animation-delay:${Math.random() * 0.8}s`;
+                document.body.appendChild(c);
+                setTimeout(() => c.remove(), 7000);
+            }
+        }
+        $("open").addEventListener("click", () => {
+            const c = $("case");
+            $("open").remove();
+            $("hint").classList.add("gone");
+            c.classList.add("open-top");                       // 1) дээд хаалт нээгдэнэ
+            setTimeout(() => c.classList.add("open-sides"), 800);   // 2) урилга дээшээ гарна (хажуу, доод хаалтууд хөдлөхгүй)
+            setTimeout(() => c.classList.add("zoom"), 2400);        // 3) дотогш орно
+            setTimeout(() => {                                      // 4) урилга гарч ирнэ
+                c.style.display = "none";
+                $("hint").hidden = true;
+                $("letter").hidden = false;
+                $("letter").classList.add("show");
+                burst();
+            }, 3200);
+        });
+    </script>
+</body>
+
+</html>
