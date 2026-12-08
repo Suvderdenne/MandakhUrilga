@@ -1,112 +1,168 @@
 <!doctype html>
 <html lang="mn">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MandakhUrilga</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100c19">
+  <meta name="description" content="Төрсөн өдөр, хурим, болзоо болон бусад баярын цахим урилгууд.">
+  <title>Мандах урилга</title>
   <link rel="icon" href="./image/logo.png">
   <link rel="stylesheet" href="./css/indexStyle.css">
+  <link rel="stylesheet" href="./css/scene.css">
+  <script src="./js/invitations.js" defer></script>
+  <script src="./js/envelope.js" defer></script>
 </head>
+<body id="top">
+  <a class="skip-link" href="#urilga">Урилгууд руу алгасах</a>
 
-<body>
-  <!-- Дээд цэс -->
-  <header class="navbar">
-    <a class="logo" href="#">
-      <img src="./image/logo.png" alt="Мандах их сургууль" width="44" height="44" style="mix-blend-mode: screen;">
-      <span>Мандах урилга</span>
-    </a>
-    <nav>
-      <a href="#urilga">Урилгууд</a>
-      <a href="#holboo">Холбоо барих</a>
-    </nav>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand header-brand" href="#top">
+        <span class="brand-mark"><img src="./image/logo.png" width="186" height="171" alt=""></span>
+        <span>Мандах <span class="brand-accent">урилга</span></span>
+      </a>
+      <nav class="nav" aria-label="Үндсэн цэс">
+        <a href="#urilga">Урилгууд</a>
+        <a class="nav-outline" href="#holboo">Төслийн тухай</a>
+      </nav>
+    </div>
   </header>
 
-  <!-- Нүүр хэсэг -->
-  <section class="hero">
-    <div class="hero-text">
-      <h1>Урилгаа сонгоод нээгээрэй</h1>
-      <p>Төрсөн өдөр, хурим, болзоо, Halloween болон бусад арга хэмжээнд зориулсан онлайн урилгууд.</p>
-      <a class="btn" href="#urilga">Урилга харах</a>
-    </div>
-    <div class="hero-card">
-      <img src="./image/logo.png" alt="Мандах их сургууль" class="hero-logo">
-      <strong>Та уригдлаа!</strong>
-      <p>Мандах урилга</p>
-    </div>
-  </section>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="spark" aria-hidden="true"></span> Цахим урилгын цуглуулга</p>
+          <h1 id="hero-title">Урилгаа сонгоод <em>нээгээрэй.</em></h1>
+          <p class="hero-description">Төрсөн өдөр, хурим, болзоо болон бусад онцгой мөчид зориулсан онлайн урилгууд.</p>
+          <a class="button" href="#urilga"><span class="envelope-icon" aria-hidden="true"></span> Урилга харах</a>
+        </div>
+        <div class="hero-stage" id="envelope-stage">
+          <div class="scene-view">
+            <div class="scene-glow" aria-hidden="true"></div>
+            <div class="scene-orbit" aria-hidden="true"></div>
+            <img class="hero-image" src="./image/mandakh-envelope.jpg" width="1448" height="1086" alt="Нил ягаан дугтуй, урилгын хамт" fetchpriority="high">
+            <canvas id="envelope-model" role="img" aria-label="Нил ягаан 3D дугтуй" hidden></canvas>
+          </div>
+          <div class="scene-controls" hidden>
+            <button class="envelope-button" type="button" aria-expanded="false">
+              <span class="envelope-icon" aria-hidden="true"></span>
+              <span class="envelope-button-label">Дугтуй нээх</span>
+            </button>
+            <span class="scene-hint">Чирээд эргүүлээрэй</span>
+            <span class="scene-status" role="status"></span>
+          </div>
+        </div>
+      </div>
+    </section>
 
-  <!-- Урилгын жагсаалт -->
-  <main class="gallery" id="urilga">
-    <h2>Бүх урилга</h2>
-    <p>Дарж нээгээд үзээрэй.</p>
+    <section class="gallery wrap" id="urilga" aria-labelledby="gallery-title">
+      <div class="gallery-header">
+        <h2 id="gallery-title">Бүх урилга</h2>
+        <p class="gallery-count" id="gallery-count" role="status">9 урилга</p>
+      </div>
+      <div class="filters" role="group" aria-label="Урилгын төрөл" hidden>
+        <button type="button" data-filter="all" aria-pressed="true">Бүгд</button>
+        <button type="button" data-filter="ceremony" aria-pressed="false">Ёслол</button>
+        <button type="button" data-filter="birthday" aria-pressed="false">Төрсөн өдөр</button>
+        <button type="button" data-filter="date" aria-pressed="false">Болзоо</button>
+        <button type="button" data-filter="holiday" aria-pressed="false">Баяр</button>
+      </div>
 
-    <div class="grid">
-
-      <a class="card" href="./Урилга 3D (1).html">
-        <div class="card-top urilga_3d">🎓</div>
-        <div class="card-body"><h3> Төгсөлтийн урилга</h3><span>Урилга нээх</span></div>
-      </a> 
-      
-      <a class="card" href="./cinema.html">
-        <div class="card-top cinema">🎥</div>
-        <div class="card-body"><h3> Movie night</h3><span>Урилга нээх</span></div>
-      </a> 
-      
-      <a class="card" href="Christmas_urilga.html">
-        <div class="card-top christmas">🎄</div>
-        <div class="card-body"><h3>Christmas</h3><span>Урилга нээх</span></div>
-      </a>
-
-      <a class="card" href="./newyear.html">
-        <div class="card-top newyear">⭐</div>
-        <div class="card-body"><h3>Шинэ жил</h3><span>Урилга нээх</span></div>
-      </a>
-
-      <a class="card" href="hosuchral.html">
-        <div class="card-top sewleg">💇🏻‍♂️</div>
-        <div class="card-body"><h3>Hos-Uchral</h3><span>Урилга нээх</span></div>
-      </a>
-
-      <a class="card" href="hosucral2.html">
-        <div class="card-top sewleg2">💇‍♀️</div>
-        <div class="card-body"><h3>Хос-Учрал</h3><span>Урилга нээх</span></div>
-      </a>
-
-      <a class="card" href="aminerdene.html">
-        <div class="card-top hurim">💍</div>
-        <div class="card-body"><h3>Амин-Эрдэнэ</h3><span>Урилга нээх</span></div>
-      </a>
-
-      <a class="card" href="gegeenitgel.html">
-        <div class="card-top hb">🎂</div>
-        <div class="card-body"><h3>Гэгээн-Итгэл</h3><span>Урилга нээх</span></div>
-      </a>
-
-      <a class="card" href="bolzoo-urilga%20(2).html">
-        <div class="card-top bolzoo">❤️</div>
-        <div class="card-body"><h3>Болзоо урилга</h3><span>Урилга нээх</span></div>
-      </a>
-
-      <a class="card" href="HBurilga.html">
-        <div class="card-top hb2">🎉</div>
-        <div class="card-body"><h3>Turbold</h3><span>Урилга нээх</span></div>
-      </a>
-
-      <a class="card" href="halloweenParty.html">
-        <div class="card-top halloween">🎃</div>
-        <div class="card-body"><h3>Halloween</h3><span>Урилга нээх</span></div>
-      </a>
-
-      
-    </div>
+      <ul class="grid">
+        <li class="tile" data-category="ceremony" data-tilt="9">
+          <a class="card tilt-surface" href="hosuchral.html">
+            <div class="card-art art-ceremony-one" aria-hidden="true"></div>
+            <div class="card-body">
+              <div><p class="card-category">Даахь үргээх ёслол</p><h3>Hos-Uchral</h3></div>
+              <span class="card-action">Нээх</span>
+            </div>
+          </a>
+        </li>
+        <li class="tile" data-category="ceremony" data-tilt="9">
+          <a class="card tilt-surface" href="hosucral2.html">
+            <div class="card-art art-ceremony-two" aria-hidden="true"></div>
+            <div class="card-body">
+              <div><p class="card-category">Даахь үргээх ёслол</p><h3>Хос-Учрал</h3></div>
+              <span class="card-action">Нээх</span>
+            </div>
+          </a>
+        </li>
+        <li class="tile" data-category="ceremony" data-tilt="9">
+          <a class="card tilt-surface" href="aminerdene.html">
+            <div class="card-art art-wedding" aria-hidden="true"></div>
+            <div class="card-body">
+              <div><p class="card-category">Хурим</p><h3>Амин-Эрдэнэ</h3></div>
+              <span class="card-action">Нээх</span>
+            </div>
+          </a>
+        </li>
+        <li class="tile" data-category="birthday" data-tilt="9">
+          <a class="card tilt-surface" href="gegeenitgel.html">
+            <div class="card-art art-cake" aria-hidden="true"></div>
+            <div class="card-body">
+              <div><p class="card-category">Төрсөн өдөр</p><h3>Гэгээн-Итгэл</h3></div>
+              <span class="card-action">Нээх</span>
+            </div>
+          </a>
+        </li>
+        <li class="tile" data-category="date" data-tilt="9">
+          <a class="card tilt-surface" href="bolzoo-urilga%20(2).html">
+            <div class="card-art art-heart" aria-hidden="true"></div>
+            <div class="card-body">
+              <div><p class="card-category">Болзоо</p><h3>Болзоо урилга</h3></div>
+              <span class="card-action">Нээх</span>
+            </div>
+          </a>
+        </li>
+        <li class="tile" data-category="birthday" data-tilt="9">
+          <a class="card tilt-surface" href="HBurilga.html">
+            <div class="card-art art-confetti" aria-hidden="true"></div>
+            <div class="card-body">
+              <div><p class="card-category">Төрсөн өдөр</p><h3>Turbold</h3></div>
+              <span class="card-action">Нээх</span>
+            </div>
+          </a>
+        </li>
+        <li class="tile" data-category="holiday" data-tilt="9">
+          <a class="card tilt-surface" href="halloweenParty.html">
+            <div class="card-art art-pumpkin" aria-hidden="true"></div>
+            <div class="card-body">
+              <div><p class="card-category">Баяр</p><h3>Halloween</h3></div>
+              <span class="card-action">Нээх</span>
+            </div>
+          </a>
+        </li>
+        <li class="tile" data-category="holiday" data-tilt="9">
+          <a class="card tilt-surface" href="Christmas_urilga.html">
+            <div class="card-art art-tree" aria-hidden="true"></div>
+            <div class="card-body">
+              <div><p class="card-category">Баяр</p><h3>Christmas</h3></div>
+              <span class="card-action">Нээх</span>
+            </div>
+          </a>
+        </li>
+        <li class="tile" data-category="holiday" data-tilt="9">
+          <a class="card tilt-surface" href="./newyear.html">
+            <div class="card-art art-star" aria-hidden="true"></div>
+            <div class="card-body">
+              <div><p class="card-category">Баяр</p><h3>Шинэ жил</h3></div>
+              <span class="card-action">Нээх</span>
+            </div>
+          </a>
+        </li>
+      </ul>
+    </section>
   </main>
 
-  <footer id="holboo">
-    <img src="./image/logo.png" alt="" width="36" height="36" style="mix-blend-mode: screen;">
-    <p>© 2026 Мандах урилга. Sandbox сурагчдын клубийн төсөл.</p>
+  <footer class="footer" id="holboo">
+    <div class="wrap footer-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark"><img src="./image/logo.png" width="34" height="34" alt=""></span>
+        <span>Мандах <span class="brand-accent">урилга</span></span>
+      </a>
+      <p>© 2026 Мандах урилга. Sandbox сурагчдын клубийн төсөл.</p>
+    </div>
   </footer>
-
 </body>
-
 </html>
