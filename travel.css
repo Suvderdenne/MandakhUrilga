@@ -1,0 +1,24 @@
+body { margin: 0; background: #1d0b27; color: #fff; font-family: sans-serif; text-align: center; overflow: hidden; }
+h1 span { display: block; color: #f277a8; }
+#wheel { position: relative; height: 340px; }
+#wheel .card {
+  position: absolute;
+  top: 20px;
+  left: calc(50% - 95px);
+  width: 190px;
+  height: 270px;
+  background-size: cover;
+  background-position: center;
+  border: 2px solid #f59ac0;
+  border-radius: 34px;
+  transform-origin: 50% 530px;
+  transition: .8s;
+  cursor: pointer;
+}
+
+/* Зургийн зам */
+.p1 { background-image: url("traveIMG/1.jpg"); }  /* Хүйсийн найман нуур */
+.p2 { background-image: url("traveIMG/2.jpg"); }  /* Цагаан суварга */
+.p3 { background-image: url("traveIMG/3.jpg"); }  /* Хонгорын элс */
+.p4 { background-image: url("traveIMG/4.jpg"); }  /* Алтай таван богд */
+.p5 { background-image: url("traveIMG/5.jpg"); }  /* Хөвсгөл */
