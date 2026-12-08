@@ -7,10 +7,630 @@
   <meta name="description" content="Төрсөн өдөр, хурим, болзоо болон бусад баярын цахим урилгууд.">
   <title>Мандах урилга</title>
   <link rel="icon" href="./image/logo.png">
-  <link rel="stylesheet" href="indexStyle.css">
-  <link rel="stylesheet" href="scene.css">
-  <script src="./js/invitations.js" defer></script>
-  <script src="./js/envelope.js" defer></script>
+  <style>
+/* Gallery */
+:root {
+  color-scheme: dark;
+  --page: #100c19;
+  --surface: #1a1326;
+  --text: #fbf7ff;
+  --muted: #c2b7cf;
+  --lavender: #d5b6ff;
+  --line: #352a42;
+  --gutter: clamp(1rem, 4.5vw, 3.5rem);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: var(--page);
+  color: var(--text);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+body { margin: 0; }
+h1, h2, h3, p { margin: 0; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; }
+[hidden] { display: none !important; }
+
+:focus-visible {
+  outline: 3px solid #e9caff;
+  outline-offset: 5px;
+}
+
+.wrap {
+  width: min(100% - var(--gutter) * 2, 75rem);
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 5;
+  inset: 0 auto auto 1rem;
+  padding: .7rem 1rem;
+  background: var(--text);
+  color: var(--page);
+  transform: translateY(-120%);
+}
+
+.skip-link:focus { transform: translateY(.5rem); }
+
+.site-header {
+  background: #130e1d;
+  border-bottom: 1px solid #ffffff12;
+}
+
+.header-inner, .footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+}
+
+.header-inner { min-height: 4.75rem; padding-block: .65rem; }
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .7rem;
+  font-weight: 750;
+  font-size: 1.14rem;
+}
+
+.brand-accent { color: var(--lavender); }
+
+.brand-mark {
+  position: relative;
+  display: grid;
+  flex: none;
+  width: 2.36rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid #c6a3f96b;
+  border-radius: .7rem;
+  background: linear-gradient(150deg, #3f2a61, #2d1c46);
+  box-shadow: inset 0 1px #ffffff24;
+}
+
+.brand-mark img { width: 86%; height: 86%; object-fit: contain; }
+
+.header-brand {
+  gap: .82rem;
+  font-size: clamp(1.08rem, 1.65vw, 1.25rem);
+  line-height: 1.15;
+  letter-spacing: -.025em;
+}
+
+.header-brand .brand-mark {
+  width: clamp(2.65rem, 4.5vw, 3.1rem);
+  overflow: hidden;
+  border-color: #eddbffe0;
+  border-radius: 50%;
+  background: #f1f0f4;
+  box-shadow: 0 0 0 3px #c49bff25, 0 0 1rem #ac72ee4d;
+}
+
+.header-brand .brand-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 49% center;
+  transform: scale(1.08);
+}
+
+.header-brand:hover .brand-mark {
+  box-shadow: 0 0 0 3px #d6b6ff54, 0 0 1rem #ba88fb70;
+}
+
+.spark {
+  display: inline-block;
+  flex: none;
+  width: 1rem;
+  aspect-ratio: 1;
+  background: #e2c6ff;
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem clamp(.7rem, 2.5vw, 1.75rem);
+  align-items: center;
+  color: var(--muted);
+  font-size: .94rem;
+  font-weight: 600;
+}
+
+.nav a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  padding: .55rem 0;
+}
+.nav a:hover { color: var(--text); }
+.nav .nav-outline {
+  padding: .57rem .88rem;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+}
+
+.nav .nav-outline:hover { border-color: #7b5da2; }
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: .57rem;
+  margin-bottom: 1.1rem;
+  color: var(--lavender);
+  font-size: .92rem;
+  font-weight: 650;
+}
+
+.eyebrow .spark { width: .87rem; }
+
+h1 {
+  max-width: 10.5em;
+  line-height: 1.04;
+  font-size: clamp(3.15rem, 5.75vw, 5.15rem);
+  font-weight: 800;
+  letter-spacing: -.066em;
+  overflow-wrap: anywhere;
+}
+
+h1 em {
+  display: block;
+  padding-bottom: .08em;
+  color: #d5b6ff;
+  font-style: normal;
+}
+
+@supports (background-clip: text) {
+  h1 em {
+    background: linear-gradient(102deg, #b991ff 0%, #e6b8ff 52%, #fac5ed 90%);
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+.hero-description {
+  max-width: 26rem;
+  margin-top: 1.1rem;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.45vw, 1.14rem);
+  line-height: 1.62;
+}
+
+.button {
+  display: inline-flex;
+  min-height: 3.1rem;
+  align-items: center;
+  gap: .65rem;
+  margin-top: 1.8rem;
+  padding: .7rem 1.12rem;
+  border: 1px solid #ead3ff;
+  border-radius: .72rem;
+  background: linear-gradient(110deg, #bc97ff, #ecc3ff);
+  box-shadow: 0 .55rem 1.8rem #9b62ff38;
+  color: #1f1230;
+  font-weight: 760;
+  transition: box-shadow .18s, background .18s;
+}
+
+.button:hover {
+  background: #ead0ff;
+  box-shadow: 0 .55rem 2rem #b272ff63;
+}
+
+.envelope-icon {
+  position: relative;
+  width: 1rem;
+  height: .72rem;
+  overflow: hidden;
+  border: 1.5px solid currentColor;
+  border-radius: .16rem;
+}
+
+.envelope-icon::before {
+  position: absolute;
+  inset: -.47rem 0 auto;
+  width: .67rem;
+  height: .67rem;
+  margin: auto;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  content: "";
+  transform: rotate(45deg);
+}
+
+.tile { perspective: 800px; }
+
+.gallery {
+  scroll-margin-top: 1.25rem;
+  padding-block: clamp(2rem, 4.7vw, 3.7rem) clamp(3rem, 7vw, 6.5rem);
+  border-top: 1px solid var(--line);
+}
+
+.gallery-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+  margin-bottom: 1.2rem;
+}
+
+.gallery-header h2 {
+  font-size: clamp(2rem, 3.4vw, 3.1rem);
+  font-weight: 770;
+  line-height: 1.12;
+  letter-spacing: -.048em;
+}
+
+.gallery-count {
+  color: var(--muted);
+  font-size: .93rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+  margin-bottom: 1.35rem;
+}
+
+.filters button {
+  min-height: 2.75rem;
+  padding: .48rem .94rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #1a1325;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: .92rem;
+  font-weight: 650;
+}
+
+.filters button:hover { border-color: #9572b4; color: var(--text); }
+.filters button[aria-pressed="true"] {
+  border-color: #ba96ff;
+  background: #d5b6ff;
+  color: #26143a;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(.8rem, 2vw, 1.35rem);
+  margin: 0;
+  padding: 0;
+  list-style-type: none;
+}
+
+.card {
+  position: relative;
+  display: block;
+  height: 100%;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--surface);
+  box-shadow: 0 .7rem 1.5rem #08050e44;
+}
+
+.card:hover, .card:focus-visible { border-color: #a880ce; }
+
+.card-art {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1.65;
+  background: var(--art-background);
+  border-bottom: 1px solid #ffffff19;
+}
+
+.card-art::before {
+  position: absolute;
+  inset: 50% 0 auto;
+  width: 100%;
+  aspect-ratio: 1;
+  background: url("./image/invitation-art.jpg") var(--art-x, 0%) var(--art-y, 0%) / 300% 300% no-repeat;
+  content: "";
+  transform: translateY(-50%);
+}
+
+.art-ceremony-one { --art-background: #17163e; }
+.art-ceremony-two { --art-x: 50%; --art-background: #3b1b36; }
+.art-wedding { --art-x: 100%; --art-background: #4a1025; }
+.art-cake { --art-y: 50%; --art-background: #301746; }
+.art-heart { --art-x: 50%; --art-y: 50%; --art-background: #4e102c; }
+.art-confetti { --art-x: 100%; --art-y: 50%; --art-background: #152453; }
+.art-pumpkin { --art-y: 100%; --art-background: #542216; }
+.art-tree { --art-x: 50%; --art-y: 100%; --art-background: #172e22; }
+.art-star { --art-x: 100%; --art-y: 100%; --art-background: #161c40; }
+
+.card-body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .7rem;
+  min-height: 5.55rem;
+  padding: .75rem clamp(.7rem, 1.6vw, 1.15rem);
+}
+
+.card-category {
+  margin-bottom: .25rem;
+  color: #ceb5eb;
+  font-size: .875rem;
+}
+
+.card-body > div { min-width: 0; overflow-wrap: anywhere; }
+
+.card h3 {
+  font-size: clamp(1.05rem, 2vw, 1.38rem);
+  font-weight: 720;
+  line-height: 1.17;
+  letter-spacing: -.028em;
+  overflow-wrap: anywhere;
+}
+
+.card-action {
+  flex: none;
+  padding: .35rem .62rem;
+  border: 1px solid #735586;
+  border-radius: .5rem;
+  color: #e9d5fc;
+  font-size: .875rem;
+  font-weight: 650;
+}
+
+.card:hover .card-action, .card:focus-visible .card-action {
+  border-color: #e0c0ff;
+  background: #e0c0ff;
+  color: #231332;
+}
+
+.tilt-surface {
+  transform: translateY(var(--lift, 0)) rotateX(var(--pitch, 0deg)) rotateY(var(--yaw, 0deg));
+  transition: transform .3s ease, border-color .2s;
+}
+
+.tilt-surface::after {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--glow-x, 50%) var(--glow-y, 50%), #f5c6ff32, transparent 65%);
+  opacity: 0;
+  transition: opacity .25s ease;
+  content: "";
+}
+
+.is-tilting .tilt-surface {
+  --lift: -4px;
+  transition-duration: .09s;
+}
+
+.is-tilting .tilt-surface::after { opacity: 1; }
+
+.footer {
+  border-top: 1px solid var(--line);
+  background: #140e20;
+}
+
+.footer-inner { min-height: 6rem; padding-block: 1.2rem; }
+.footer p { color: var(--muted); font-size: .93rem; line-height: 1.5; }
+
+@media (min-width: 34rem) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 57rem) {
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 29rem) {
+  .header-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .52rem;
+    padding-block: .65rem;
+  }
+
+  .header-brand { justify-self: start; }
+
+  .nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .5rem;
+  }
+
+  .nav a, .nav .nav-outline {
+    padding: .45rem .4rem;
+    border: 1px solid var(--line);
+    border-radius: .65rem;
+    text-align: center;
+  }
+
+  .filters { gap: .4rem; }
+  .filters button { padding-inline: .75rem; }
+  .card-art { aspect-ratio: 1.55; }
+  .footer-inner { align-items: flex-start; flex-direction: column; gap: .85rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+  .tilt-surface { transform: none; }
+}
+
+@media (forced-colors: active) {
+  h1 em { background: none; color: CanvasText; }
+}
+
+/* 3D envelope */
+.hero {
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 76% 31%, #372147 0, transparent 52%),
+    radial-gradient(ellipse at 1% 0, #21132f, transparent 50%),
+    #100c19;
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+  align-items: center;
+  gap: clamp(1.3rem, 3.2vw, 2.8rem);
+  padding-block: clamp(2.15rem, 4vw, 4.1rem);
+}
+
+.hero-stage {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #b99fcc32;
+  border-radius: clamp(1.15rem, 2.5vw, 2rem);
+  background: #1a1227;
+  box-shadow: inset 0 1px #fff1ff18, 0 22px 55px #08050f69;
+}
+
+.scene-view {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 1.34;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 43%, #543267 0%, #2a1b3f 51%, #170f24 84%);
+}
+
+.scene-glow {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 22% 20%, #aa79fd31, transparent 43%),
+    radial-gradient(ellipse at 76% 74%, #dd6cbd34, transparent 37%),
+    radial-gradient(ellipse at 52% 82%, #130c24a0, transparent 26%);
+  pointer-events: none;
+}
+
+.scene-orbit {
+  position: absolute;
+  z-index: -1;
+  inset: 14% 7% 17%;
+  border: 1px solid #d2a6f73d;
+  border-radius: 50%;
+  transform: rotate(-28deg) scaleY(.67);
+  pointer-events: none;
+}
+
+.scene-orbit::before,
+.scene-orbit::after {
+  position: absolute;
+  inset: 7% -3%;
+  border: 1px solid #e1b1fa20;
+  border-radius: inherit;
+  content: "";
+}
+
+.scene-orbit::after {
+  inset: -15% 12%;
+  transform: rotate(30deg);
+}
+
+.hero-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#envelope-model {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+}
+
+#envelope-model.is-dragging { cursor: grabbing; }
+
+.scene-controls {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .42rem .85rem;
+  padding: clamp(.65rem, 1.6vw, 1rem) clamp(.75rem, 2.25vw, 1.45rem);
+  border-top: 1px solid #d3b1ff20;
+  background: linear-gradient(105deg, #211731, #191123);
+}
+
+.envelope-button {
+  display: inline-flex;
+  min-height: 2.85rem;
+  align-items: center;
+  gap: .55rem;
+  padding-inline: .9rem;
+  border: 1px solid #d4b1ff73;
+  border-radius: .7rem;
+  background: #1d132ddb;
+  box-shadow: inset 0 1px #ffffff15, 0 .3rem 1rem #09051176;
+  color: #f5e7ff;
+  cursor: pointer;
+  font-size: .9rem;
+  font-weight: 700;
+}
+
+.envelope-button:hover { background: #493265; }
+.envelope-button[aria-expanded="true"] { background: #38264f; }
+
+.scene-hint {
+  color: #e5d1f1;
+  font-size: .88rem;
+  text-shadow: 0 1px 8px #07050d;
+}
+
+.scene-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 51rem) {
+  .hero-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.25rem, 4vw, 2rem);
+    padding-block: clamp(1.65rem, 5vw, 2.75rem);
+  }
+
+  .hero-copy h1 { max-width: none; font-size: clamp(2.2rem, 8.2vw, 4.1rem); }
+  .hero-description { margin-top: .7rem; }
+  .button { margin-top: 1.2rem; }
+}
+
+@media (max-width: 29rem) {
+  .eyebrow { margin-bottom: .65rem; }
+  .scene-view { aspect-ratio: 1.19; }
+  .scene-controls { column-gap: .55rem; }
+  .scene-hint { font-size: .84rem; }
+}
+
+@media (max-width: 21rem) {
+  .scene-controls { justify-content: center; text-align: center; }
+  .envelope-button { justify-content: center; width: 100%; }
+}
+  </style>
 </head>
 <body id="top">
   <a class="skip-link" href="#urilga">Урилгууд руу алгасах</a>
@@ -164,5 +784,546 @@
       <p>© 2026 Мандах урилга. Sandbox сурагчдын клубийн төсөл.</p>
     </div>
   </footer>
+
+  <script>
+const filters = document.querySelector(".filters");
+const filterButtons = [...filters.querySelectorAll("button")];
+const tiles = [...document.querySelectorAll(".tile")];
+const galleryCount = document.querySelector("#gallery-count");
+
+filters.hidden = false;
+filters.addEventListener("click", (event) => {
+  const selected = event.target.closest("button[data-filter]");
+  if (!selected) return;
+
+  const category = selected.dataset.filter;
+  let visibleCount = 0;
+  for (const tile of tiles) {
+    const visible = category === "all" || tile.dataset.category === category;
+    tile.hidden = !visible;
+    if (visible) visibleCount += 1;
+  }
+
+  for (const button of filterButtons) {
+    button.setAttribute("aria-pressed", String(button === selected));
+  }
+  galleryCount.textContent = visibleCount + " урилга";
+});
+
+const tiltQuery = matchMedia("(any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference)");
+for (const element of document.querySelectorAll("[data-tilt]")) {
+  const strength = Number(element.dataset.tilt);
+  const surface = element.querySelector(".tilt-surface");
+
+  function resetTilt() {
+    element.classList.remove("is-tilting");
+    surface.style.removeProperty("--pitch");
+    surface.style.removeProperty("--yaw");
+  }
+
+  element.addEventListener("pointermove", (event) => {
+    if (!tiltQuery.matches || event.pointerType === "touch") return;
+
+    const bounds = element.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width;
+    const y = (event.clientY - bounds.top) / bounds.height;
+    surface.style.setProperty("--pitch", (0.5 - y) * 2 * strength + "deg");
+    surface.style.setProperty("--yaw", (x - 0.5) * 2 * strength + "deg");
+    surface.style.setProperty("--glow-x", x * 100 + "%");
+    surface.style.setProperty("--glow-y", y * 100 + "%");
+    element.classList.add("is-tilting");
+  });
+
+  element.addEventListener("pointerleave", resetTilt);
+  element.addEventListener("pointercancel", resetTilt);
+  tiltQuery.addEventListener("change", resetTilt);
+}
+  </script>
+  <script>
+(() => {
+  "use strict";
+
+  const stage = document.querySelector("#envelope-stage");
+  const view = stage.querySelector(".scene-view");
+  const canvas = stage.querySelector("canvas");
+  const fallback = stage.querySelector(".hero-image");
+  const controls = stage.querySelector(".scene-controls");
+  const button = stage.querySelector(".envelope-button");
+  const label = stage.querySelector(".envelope-button-label");
+  const status = stage.querySelector(".scene-status");
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const gl = canvas.getContext("webgl", { alpha: true, antialias: true });
+  if (!gl) return;
+
+  let scene;
+  try {
+    scene = buildScene(gl);
+  } catch (error) {
+    console.warn("3D invitation preview is unavailable.", error);
+    return;
+  }
+
+  const home = { pitch: .16, yaw: -.33 };
+  const rotation = { ...home };
+  const goal = { ...home };
+  let open = false;
+  let opening = 0;
+  let drag = null;
+  let frame = 0;
+  let previousTime = 0;
+  let visible = true;
+  let available = true;
+
+  function draw(time) {
+    frame = 0;
+    const step = previousTime ? Math.min(time - previousTime, 40) : 16;
+    previousTime = time;
+    const easing = reducedMotion.matches ? 1 : 1 - Math.exp(-step / 145);
+    opening += (Number(open) - opening) * easing;
+    rotation.pitch += (goal.pitch - rotation.pitch) * easing;
+    rotation.yaw += (goal.yaw - rotation.yaw) * easing;
+    scene.render(canvas, view, { time, rotation, opening, still: reducedMotion.matches });
+    if (!reducedMotion.matches && visible) requestDraw();
+  }
+
+  function requestDraw() {
+    if (available && !frame) frame = requestAnimationFrame(draw);
+  }
+
+  function toggleEnvelope() {
+    open = !open;
+    button.setAttribute("aria-expanded", String(open));
+    label.textContent = open ? "Дугтуй хаах" : "Дугтуй нээх";
+    status.textContent = open ? "Та уригдлаа!" : "Дугтуй хаагдлаа.";
+    canvas.setAttribute("aria-label", open ? "Нээлттэй 3D дугтуй. Та уригдлаа!" : "Нил ягаан 3D дугтуй");
+    if (open) {
+      const fullTurn = Math.PI * 2;
+      goal.yaw = home.yaw + Math.round((rotation.yaw - home.yaw) / fullTurn) * fullTurn;
+      goal.pitch = home.pitch;
+    }
+    requestDraw();
+  }
+
+  button.addEventListener("click", toggleEnvelope);
+
+  canvas.addEventListener("pointerdown", (event) => {
+    if (!event.isPrimary || event.button !== 0) return;
+    drag = {
+      pointer: event.pointerId,
+      x: event.clientX,
+      y: event.clientY,
+      pitch: goal.pitch,
+      yaw: goal.yaw,
+      moved: false
+    };
+    canvas.setPointerCapture(event.pointerId);
+  });
+
+  canvas.addEventListener("pointermove", (event) => {
+    if (!drag || event.pointerId !== drag.pointer) return;
+    const dx = event.clientX - drag.x;
+    const dy = event.clientY - drag.y;
+    if (!drag.moved && Math.hypot(dx, dy) < 5) return;
+    drag.moved = true;
+    canvas.classList.add("is-dragging");
+    goal.yaw = drag.yaw + dx * .012;
+    goal.pitch = Math.max(-.55, Math.min(.58, drag.pitch + dy * .008));
+    requestDraw();
+  });
+
+  function finishDrag(event) {
+    if (!drag || event.pointerId !== drag.pointer) return;
+    const tapped = event.type === "pointerup" && !drag.moved;
+    drag = null;
+    canvas.classList.remove("is-dragging");
+    if (tapped) toggleEnvelope();
+  }
+
+  for (const name of ["pointerup", "pointercancel", "lostpointercapture"]) {
+    canvas.addEventListener(name, finishDrag);
+  }
+
+  canvas.addEventListener("webglcontextlost", () => {
+    available = false;
+    cancelAnimationFrame(frame);
+    canvas.hidden = true;
+    controls.hidden = true;
+    fallback.hidden = false;
+  });
+
+  new ResizeObserver(requestDraw).observe(view);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    if (visible) requestDraw();
+  }).observe(stage);
+  reducedMotion.addEventListener("change", requestDraw);
+  fallback.hidden = true;
+  canvas.hidden = false;
+  controls.hidden = false;
+  requestDraw();
+
+  function buildScene(gl) {
+    const vertex = `
+      attribute vec3 position;
+      attribute vec3 normal;
+      attribute vec2 uv;
+      uniform mat4 model;
+      uniform mat4 camera;
+      varying mediump vec3 world;
+      varying mediump vec3 direction;
+      varying mediump vec3 grainPosition;
+      varying mediump vec2 texCoord;
+      void main() {
+        vec4 point = model * vec4(position, 1.0);
+        world = point.xyz;
+        direction = mat3(model) * normal;
+        grainPosition = position;
+        texCoord = uv;
+        gl_Position = camera * point;
+      }
+    `;
+    const fragment = `
+      #ifdef GL_FRAGMENT_PRECISION_HIGH
+      precision highp float;
+      #else
+      precision mediump float;
+      #endif
+      uniform vec3 paint;
+      uniform float gloss;
+      uniform float eyeZ;
+      uniform bool printed;
+      uniform sampler2D paper;
+      varying mediump vec3 world;
+      varying mediump vec3 direction;
+      varying mediump vec3 grainPosition;
+      varying mediump vec2 texCoord;
+      void main() {
+        vec3 n = normalize(direction);
+        vec3 key = normalize(vec3(-0.53, 0.83, 0.80));
+        vec3 fill = normalize(vec3(0.89, 0.16, 0.43));
+        vec3 back = normalize(vec3(0.3, 0.48, -0.78));
+        vec3 eye = normalize(vec3(0.0, 0.0, eyeZ) - world);
+        vec3 halfVector = normalize(key + eye);
+        float diffuse = max(dot(n, key), 0.0);
+        float bounce = max(dot(n, fill), 0.0);
+        float rim = pow(1.0 - max(dot(n, eye), 0.0), 2.5);
+        float shine = pow(max(dot(n, halfVector), 0.0), mix(15.0, 44.0, gloss));
+        float litEdge = max(dot(n, back), 0.0);
+        vec3 seed = fract(floor(grainPosition * 410.0) * vec3(.1013, .1087, .0947));
+        seed += dot(seed, seed.yzx + 13.37);
+        float grain = fract((seed.x + seed.y) * seed.z) * .021 - .0105;
+        float lightFalloff = 1.0 - smoothstep(.04, 3.35, distance(grainPosition.xy, vec2(-1.35, 1.17)));
+        vec3 color = printed ? texture2D(paper, texCoord).rgb : paint;
+        vec3 result = color * (.34 + diffuse * .60 + bounce * .19 + lightFalloff * .23 + grain);
+        result += vec3(.07, .04, .10) * lightFalloff;
+        result += vec3(0.30, 0.18, 0.44) * litEdge * .27;
+        result += vec3(0.90, 0.70, 1.0) * (shine * (.10 + gloss * .47) + rim * .14);
+        result += vec3(.13, .04, .12) * bounce;
+        gl_FragColor = vec4(result, 1.0);
+      }
+    `;
+
+    function compile(type, code) {
+      const shader = gl.createShader(type);
+      gl.shaderSource(shader, code);
+      gl.compileShader(shader);
+      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(shader));
+      return shader;
+    }
+
+    const program = gl.createProgram();
+    gl.attachShader(program, compile(gl.VERTEX_SHADER, vertex));
+    gl.attachShader(program, compile(gl.FRAGMENT_SHADER, fragment));
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
+    gl.useProgram(program);
+    const uniforms = {};
+    for (const name of ["model", "camera", "paint", "gloss", "eyeZ", "printed", "paper"]) {
+      uniforms[name] = gl.getUniformLocation(program, name);
+    }
+
+    const attributes = ["position", "normal", "uv"].map((name) => gl.getAttribLocation(program, name));
+    for (const attribute of attributes) gl.enableVertexAttribArray(attribute);
+    gl.enable(gl.DEPTH_TEST);
+    gl.clearColor(0, 0, 0, 0);
+
+    const texture = createInvitationTexture(gl);
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, texture);
+    gl.uniform1i(uniforms.paper, 0);
+
+    function upload(vertices, paint, gloss = 0, printed = false) {
+      const buffer = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(vertices), gl.STATIC_DRAW);
+      const color = paint.match(/../g).map((pair) => parseInt(pair, 16) / 255);
+      return { buffer, color, gloss, printed, count: vertices.length / 8 };
+    }
+
+    function renderMeshes(meshes, model) {
+      gl.uniformMatrix4fv(uniforms.model, false, model);
+      for (const mesh of meshes) {
+        gl.bindBuffer(gl.ARRAY_BUFFER, mesh.buffer);
+        gl.vertexAttribPointer(attributes[0], 3, gl.FLOAT, false, 32, 0);
+        gl.vertexAttribPointer(attributes[1], 3, gl.FLOAT, false, 32, 12);
+        gl.vertexAttribPointer(attributes[2], 2, gl.FLOAT, false, 32, 24);
+        gl.uniform3fv(uniforms.paint, mesh.color);
+        gl.uniform1f(uniforms.gloss, mesh.gloss);
+        gl.uniform1i(uniforms.printed, mesh.printed ? 1 : 0);
+        gl.drawArrays(gl.TRIANGLES, 0, mesh.count);
+      }
+    }
+
+    const body = [
+      upload(slab(roundRect(3.82, 2.36, .19), -.14, .16, .056), "6f3cca", .24),
+      upload(slab(roundRect(3.65, 2.17, .13), -.048, .024, .018), "341f68", .04),
+      upload(slab([[-1.83, -1.09], [.48, -.25], [-1.83, 1.05]], .16, .14, .022), "8b59ce", .17),
+      upload(slab([[1.83, 1.05], [-.46, -.23], [1.83, -1.09]], .155, .16, .023), "8450c2", .18),
+      upload(slab([[-1.81, -1.09], [1.81, -1.09], [.14, .12], [-.14, .12]], .188, .14, .027), "ad74e5", .20)
+    ];
+
+    const lid = [
+      upload(slab([[-1.83, -.015], [-1.72, -.14], [-.18, -1.30], [0, -1.35], [.18, -1.30], [1.72, -.14], [1.83, -.015]], .048, .105, .027), "ad72eb", .26),
+      upload(slab(oval(.327, .312, 54, .018, -1.07), .135, .118, .043), "7843ae", .60),
+      upload(slab(oval(.258, .244, 48, 0, -1.07), .202, .046, .021), "bd81e9", .68),
+      upload(slab(oval(.213, .201, 48, 0, -1.07), .23, .027, .012), "9458c9", .43),
+      upload(slab(star(.153, .16, .037, -1.07), .252, .038, .010), "ecc4fb", .72)
+    ];
+
+    const paperOutline = roundRect(3.23, 1.83, .115);
+    const card = [
+      upload(slab(paperOutline, 0, .060, .015), "d9b9f5", .16),
+      upload(polygonFace(paperOutline, .032, 3.23, 1.83), "ffffff", .07, true)
+    ];
+
+    const sparks = [
+      { x: -2.02, y: 1.31, z: .14, speed: .75, mesh: upload(gem(.18, .30, .12), "d6acff", .86) },
+      { x: 2.16, y: .89, z: -.1, speed: 1.12, mesh: upload(gem(.15, .38, .16), "ac75ec", .94) },
+      { x: 1.81, y: 1.46, z: -.26, speed: .66, mesh: upload(gem(.075, .14, .07), "eeb7f4", .85) },
+      { x: 2.10, y: -.58, z: .65, speed: 1.3, mesh: upload(gem(.092, .13, .09), "ffc4e9", .82) },
+      { x: -2.12, y: -.70, z: -.43, speed: 1.37, mesh: upload(gem(.105, .20, .11), "aa8aeb", .84) },
+      { x: -.95, y: 1.67, z: -.45, speed: 1.05, mesh: upload(slab(star(.084, .11, .028, 0), 0, .075, .018), "ffe2fd", .89) },
+      { x: 1.34, y: -1.57, z: .1, speed: .64, mesh: upload(slab(star(.058, .084, .018, 0), 0, .052, .012), "efb1fe", .83) }
+    ];
+
+    return {
+      render(canvas, view, { time, rotation, opening, still }) {
+        const ratio = Math.min(devicePixelRatio || 1, 1.75);
+        const width = Math.max(1, Math.round(view.clientWidth * ratio));
+        const height = Math.max(1, Math.round(view.clientHeight * ratio));
+        if (canvas.width !== width || canvas.height !== height) {
+          canvas.width = width;
+          canvas.height = height;
+        }
+        const aspect = width / height;
+        const eyeZ = Math.max(7.25, 7.9 / aspect);
+        const camera = multiply(perspective(.65, aspect, .1, 40), translate(0, 0, -eyeZ));
+        const t = still ? 0 : time / 1000;
+        const opened = smooth(opening);
+        const rise = smooth(Math.max(0, (opening - .26) / .74));
+        const hover = Math.sin(t * 1.7) * .045;
+        const root = multiply(
+          translate(0, .13 - opened * .50 + hover, 0),
+          multiply(rotateZ(-.11), multiply(rotateY(rotation.yaw), rotateX(rotation.pitch)))
+        );
+
+        gl.viewport(0, 0, width, height);
+        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+        gl.uniformMatrix4fv(uniforms.camera, false, camera);
+        gl.uniform1f(uniforms.eyeZ, eyeZ);
+        renderMeshes(body, root);
+        renderMeshes(card, multiply(root, translate(0, -.10 + rise * 1.27, .094)));
+        const hinge = multiply(translate(0, 1.105, .238 - opened * .34), rotateX(-3.43 * opened));
+        renderMeshes(lid, multiply(root, hinge));
+
+        for (const spark of sparks) {
+          const drift = Math.sin(t * spark.speed + spark.x) * .115;
+          const pose = multiply(
+            translate(spark.x, spark.y + drift, spark.z),
+            multiply(rotateZ(spark.x * .24), rotateY(t * spark.speed * .45 + spark.y))
+          );
+          renderMeshes([spark.mesh], pose);
+        }
+      }
+    };
+  }
+
+  function createInvitationTexture(gl) {
+    const artwork = document.createElement("canvas");
+    artwork.width = 1024;
+    artwork.height = 576;
+    const ink = artwork.getContext("2d");
+    const gradient = ink.createLinearGradient(0, 0, 960, 590);
+    gradient.addColorStop(0, "#fff2f6");
+    gradient.addColorStop(.58, "#ecdafa");
+    gradient.addColorStop(1, "#d7b8ef");
+    ink.fillStyle = gradient;
+    ink.fillRect(0, 0, artwork.width, artwork.height);
+    ink.strokeStyle = "#976eb5";
+    ink.lineWidth = 3;
+    ink.strokeRect(28, 29, 968, 518);
+    ink.lineWidth = 1;
+    ink.strokeRect(38, 39, 948, 498);
+
+    ink.fillStyle = "#733590";
+    ink.beginPath();
+    const emblem = star(32, 35, 8, 0);
+    for (const [x, y] of emblem) ink.lineTo(512 + x, 120 + y);
+    ink.closePath();
+    ink.fill();
+    ink.textAlign = "center";
+    ink.font = 'bold 24px "Segoe UI", sans-serif';
+    ink.fillText("М А Н Д А Х   У Р И Л Г А", 512, 197);
+    ink.fillStyle = "#42205f";
+    ink.font = 'bold 77px Georgia, "Times New Roman", serif';
+    ink.fillText("Та уригдлаа!", 512, 297, 885);
+    ink.strokeStyle = "#9a6cb9";
+    ink.beginPath();
+    ink.moveTo(306, 344);
+    ink.lineTo(718, 344);
+    ink.stroke();
+
+    const texture = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, texture);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, artwork);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    return texture;
+  }
+
+  function smooth(value) {
+    return value * value * (3 - 2 * value);
+  }
+
+  function roundRect(width, height, radius) {
+    const x = width / 2 - radius;
+    const y = height / 2 - radius;
+    const corners = [[x, y], [-x, y], [-x, -y], [x, -y]];
+    const outline = [];
+    for (const [corner, [cx, cy]] of corners.entries()) {
+      for (let step = 0; step <= 6; step += 1) {
+        const angle = (corner + step / 6) * Math.PI / 2;
+        outline.push([cx + Math.cos(angle) * radius, cy + Math.sin(angle) * radius]);
+      }
+    }
+    return outline;
+  }
+
+  function oval(rx, ry, count, ripple, y) {
+    return Array.from({ length: count }, (_, index) => {
+      const theta = index / count * Math.PI * 2;
+      const wave = Math.cos(theta * 9) * ripple;
+      return [Math.cos(theta) * (rx + wave), y + Math.sin(theta) * (ry + wave)];
+    });
+  }
+
+  function star(rx, ry, inner, y) {
+    return Array.from({ length: 8 }, (_, index) => {
+      const theta = index * Math.PI / 4;
+      const xRadius = index % 2 ? inner : rx;
+      const yRadius = index % 2 ? inner : ry;
+      return [Math.cos(theta) * xRadius, y + Math.sin(theta) * yRadius];
+    });
+  }
+
+  function face(vertices, a, b, c, uv = () => [0, 0]) {
+    const ab = b.map((value, axis) => value - a[axis]);
+    const ac = c.map((value, axis) => value - a[axis]);
+    const normal = [
+      ab[1] * ac[2] - ab[2] * ac[1],
+      ab[2] * ac[0] - ab[0] * ac[2],
+      ab[0] * ac[1] - ab[1] * ac[0]
+    ];
+    const length = Math.hypot(...normal);
+    if (length < .000001) return;
+    const direction = normal.map((value) => value / length);
+    for (const point of [a, b, c]) vertices.push(...point, ...direction, ...uv(point));
+  }
+
+  function slab(outline, z, depth, bevel) {
+    const center = outline.reduce(([x, y], point) => [x + point[0] / outline.length, y + point[1] / outline.length], [0, 0]);
+    const near = z + depth / 2;
+    const far = z - depth / 2;
+    const contour = (height, trim) => outline.map(([x, y]) => {
+      const dx = x - center[0], dy = y - center[1];
+      const scale = Math.max(.55, 1 - trim / Math.hypot(dx, dy));
+      return [center[0] + dx * scale, center[1] + dy * scale, height];
+    });
+    const rings = [contour(far, bevel), contour(far + bevel, 0), contour(near - bevel, 0), contour(near, bevel)];
+    const vertices = [];
+    for (let index = 0; index < outline.length; index += 1) {
+      const next = (index + 1) % outline.length;
+      face(vertices, [...center, near], rings[3][index], rings[3][next]);
+      face(vertices, [...center, far], rings[0][next], rings[0][index]);
+      for (let band = 0; band < rings.length - 1; band += 1) {
+        const lower = rings[band], upper = rings[band + 1];
+        face(vertices, lower[index], lower[next], upper[next]);
+        face(vertices, lower[index], upper[next], upper[index]);
+      }
+    }
+    return vertices;
+  }
+
+  function polygonFace(outline, z, width, height) {
+    const vertices = [];
+    const uv = ([x, y]) => [x / width + .5, y / height + .5];
+    for (let i = 0; i < outline.length; i += 1) {
+      face(vertices, [0, 0, z], [...outline[i], z], [...outline[(i + 1) % outline.length], z], uv);
+    }
+    return vertices;
+  }
+
+  function gem(x, y, z) {
+    const vertices = [];
+    const rim = [[x, 0, 0], [0, 0, -z], [-x, 0, 0], [0, 0, z]];
+    for (let index = 0; index < 4; index += 1) {
+      const next = (index + 1) % 4;
+      face(vertices, [0, y, 0], rim[index], rim[next]);
+      face(vertices, [0, -y, 0], rim[next], rim[index]);
+    }
+    return vertices;
+  }
+
+  function multiply(a, b) {
+    const result = new Float32Array(16);
+    for (let column = 0; column < 4; column += 1) {
+      for (let row = 0; row < 4; row += 1) {
+        result[column * 4 + row] =
+          a[row] * b[column * 4] + a[4 + row] * b[column * 4 + 1] +
+          a[8 + row] * b[column * 4 + 2] + a[12 + row] * b[column * 4 + 3];
+      }
+    }
+    return result;
+  }
+
+  function translate(x, y, z) {
+    return [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, x, y, z, 1];
+  }
+
+  function rotateX(angle) {
+    const c = Math.cos(angle), s = Math.sin(angle);
+    return [1, 0, 0, 0, 0, c, s, 0, 0, -s, c, 0, 0, 0, 0, 1];
+  }
+
+  function rotateY(angle) {
+    const c = Math.cos(angle), s = Math.sin(angle);
+    return [c, 0, -s, 0, 0, 1, 0, 0, s, 0, c, 0, 0, 0, 0, 1];
+  }
+
+  function rotateZ(angle) {
+    const c = Math.cos(angle), s = Math.sin(angle);
+    return [c, s, 0, 0, -s, c, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
+  }
+
+  function perspective(fov, aspect, near, far) {
+    const f = 1 / Math.tan(fov / 2);
+    return [f / aspect, 0, 0, 0, 0, f, 0, 0, 0, 0,
+      (far + near) / (near - far), -1, 0, 0, 2 * far * near / (near - far), 0];
+  }
+})();
+  </script>
 </body>
 </html>
